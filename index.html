@@ -1016,7 +1016,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
    scroll. Toward the bottom the stars thin out and the sky goes to black, which the footer carries on.
    (data-touch="navy" is the same layout on a plain navy ground, with a navy footer.) */
 .sky-bg { display: none; }
-.touch:is([data-touch="navy"], [data-touch="stars"]) .touch-bg, .touch:is([data-touch="navy"], [data-touch="stars"]) .desk-bg { display: none; }
+.touch:is([data-touch="navy"], [data-touch="navy"]) .touch-bg, .touch:is([data-touch="navy"], [data-touch="stars"]) .desk-bg { display: none; }
 .touch[data-touch="stars"] .sky-bg { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden;
   background: radial-gradient(ellipse 120% 85% at 50% 18%, #05070d 0%, #020307 55%, #000 100%); }
 .sky-bg canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -1098,6 +1098,28 @@ html.lenis, html.lenis body { height: auto; }
    during normal scrolling), and the painting itself is hidden while the page sits at its very top. */
 body { background: #0B0B0B; }
 html.at-top .city-backdrop { visibility: hidden; }
+
+/* Our Network as it was: Athens in the haze, the globe in its linework, the cities in a row */
+.simple-net { color: #16213a; height: 100svh !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; background: #e9eef3; }
+.simple-net .net-paper { position: absolute; inset: 0; background: url(assets/city/athens-day.webp) 50% 100% / cover no-repeat; }
+.simple-net .net-paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,.62), rgba(255,255,255,.48) 55%, rgba(255,255,255,.4)); }
+.simple-net .net-wrap { position: relative; z-index: 1; height: 100svh; box-sizing: border-box; padding: clamp(22px, 4svh, 44px) 24px clamp(22px, 4svh, 40px);
+  display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; gap: clamp(8px, 1.6svh, 16px); text-align: center; }
+.simple-net .network-head { display: grid; gap: 8px; justify-items: center; max-width: 34em; }
+.simple-net .network-label { margin: 0; font: 600 12px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: rgba(22,33,58,.7); }
+.simple-net .network-note { margin: 0; font-size: 15px; line-height: 1.5; color: #16213a; }
+.simple-net .net-globe { position: relative; display: grid; place-items: center; height: 100%; min-height: 0; width: 100%; }
+.simple-net .net-globe canvas { position: relative; z-index: 1; height: min(56svh, 86vw); width: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.simple-net .site-lines { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(min(56svh, 86vw) * 1.6); height: auto; pointer-events: none; overflow: visible; z-index: 0; }
+.simple-net .site-lines * { fill: none; stroke: #16213a; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.simple-net .site-lines .f { stroke-opacity: .16; } .simple-net .site-lines .m { stroke-opacity: .3; }
+.simple-net .net-hint { margin: 0; font: 600 11px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: var(--red); }
+.simple-net .net-cities { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; max-width: 60em; margin: 0; }
+.simple-net .net-cities button { font: 600 11px/1.6 var(--display); letter-spacing: .26em; color: #16213a; padding: 4px 0; }
+.simple-net .net-cities button::before { display: none; }
+.simple-net .net-cities button:hover, .simple-net .net-cities button.is-on { color: var(--red); box-shadow: inset 0 -1px 0 currentColor; }
+.garden-run-hold { height: 0 !important; }
+.connect.touch[data-touch="navy"] { background: #16213a !important; margin-top: 0 !important; color: #f6f1e7; position: relative; z-index: 3; margin-top: 0 !important; }
 </style>
 <!-- Vercel Web Analytics (the plain-HTML version of the <Analytics/> component): page views, no cookies -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1117,13 +1139,7 @@ html.at-top .city-backdrop { visibility: hidden; }
 </svg>
 
 
-<button class="dogear" type="button" aria-label="Back to top">
-  <span class="dogear-face" aria-hidden="true"></span>
-  <span class="dogear-arrow" aria-hidden="true">
-    <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5M3.5 6 7 2.5 10.5 6"/></svg>
-  </span>
-  <span class="dogear-mark" aria-hidden="true"></span>
-</button>
+
 
 <main id="top">
   <div class="stage">
@@ -1243,45 +1259,43 @@ html.at-top .city-backdrop { visibility: hidden; }
   <canvas class="burn-show burn-show-c" aria-hidden="true"></canvas>
   <div class="garden-pin">
   <div class="garden-run">
-  <section class="chapter network atlas-net is-under" id="network" aria-labelledby="network-title">
-    <div class="atlas-bg garden" aria-hidden="true">
-      <div class="g" data-d=".06"><img class="g-sky" width="2000" height="857" src="assets/garden/sky.jpg" alt="" loading="lazy" decoding="async"></div>
-      <div class="g" data-d=".2"><img class="g-plate g-trees" width="2880" height="740" src="assets/garden/trees-2880.webp" srcset="assets/garden/trees-1920.webp 1920w, assets/garden/trees-2880.webp 2880w" sizes="(max-width: 820px) 640px, 2800px" alt="" loading="lazy" decoding="async"></div>
-      <div class="g" data-d=".3">
-        <img class="gi sway" width="193" height="1300" src="assets/garden/cypress-a.webp" alt="" loading="lazy" decoding="async" style="--x:-1.95;--y:1.2;--h:1.8;--a:0.7;--t:8.2s;--dl:-2.6s">
-        <img class="gi sway" width="193" height="1300" src="assets/garden/cypress-a.webp" alt="" loading="lazy" decoding="async" style="--x:1.3;--y:1.2;--h:1.6;--f:-1;--a:0.6;--t:9.4s;--dl:-6.1s">
-        <img class="gi sway" width="193" height="1300" src="assets/garden/cypress-a.webp" alt="" loading="lazy" decoding="async" style="--x:3.3;--y:1.2;--h:1.9;--a:0.65;--t:7.6s;--dl:-4.3s;--f:-1">
-        <img class="gi sway" width="932" height="1000" src="assets/garden/tree.webp" alt="" loading="lazy" decoding="async" style="--x:-3.3;--y:1.05;--h:2.0;--a:0.4;--t:11s;--dl:-1.2s">
-        <img class="gi sway" width="932" height="1000" src="assets/garden/tree.webp" alt="" loading="lazy" decoding="async" style="--x:4.45;--y:1.05;--h:2.0;--a:0.38;--t:12.5s;--dl:-7.4s;--f:-1">
-      </div>
-      <div class="g" data-d=".42"><img class="g-plate g-wall" width="2880" height="532" src="assets/garden/wall-2880.webp" srcset="assets/garden/wall-1920.webp 1920w, assets/garden/wall-2880.webp 2880w, assets/garden/wall-3840.webp 3840w" sizes="(max-width: 820px) 640px, 2800px" alt="" loading="lazy" decoding="async"></div>
-      <div class="g" data-d=".5">
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:-1.6;--y:0.6;--h:0.62;--a:0.5;--t:6.4s;--dl:-1.5s">
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:3.05;--y:0.6;--h:0.66;--a:0.45;--t:7.2s;--dl:-4.8s;--f:-1">
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:3.85;--y:0.6;--h:0.58;--a:0.55;--t:5.9s;--dl:-2.9s">
-        <!-- smaller ones close in, so laptops and phones see some too: either side of the urn, beside the statue, and past the city list -->
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:-1.14;--y:0.62;--h:0.46;--a:0.45;--t:6.9s;--dl:-3.4s;--f:-1">
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:-0.6;--y:0.62;--h:0.4;--a:0.5;--t:5.6s;--dl:-0.8s">
-        <img class="gi sway" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:0.67;--y:0.62;--h:0.42;--a:0.5;--t:6.2s;--dl:-2.2s;--f:-1">
-        <img class="gi sway g-roomy" width="562" height="480" src="assets/garden/hydrangea.webp" alt="" loading="lazy" decoding="async" style="--x:2.36;--y:0.62;--h:0.5;--a:0.45;--t:7.6s;--dl:-5.1s">
-      </div>
-      <div class="g" data-d=".86"><img class="g-plate g-ground" width="2880" height="572" src="assets/garden/ground-2880.webp" srcset="assets/garden/ground-1920.webp 1920w, assets/garden/ground-2880.webp 2880w, assets/garden/ground-3840.webp 3840w" sizes="(max-width: 820px) 640px, 2800px" alt="" loading="lazy" decoding="async"></div>
-      <div class="g" data-d=".74"><img class="gi" width="531" height="900" src="assets/garden/cone.webp" alt="" loading="lazy" decoding="async" style="--x:-1.95;--y:0.38;--h:1.2"><img class="gi" width="531" height="900" src="assets/garden/cone.webp" alt="" loading="lazy" decoding="async" style="--x:2.75;--y:0.38;--h:1.2;--f:-1"></div>
-      <div class="g" data-d="1.5"><img class="g-buttress" width="449" height="1500" src="assets/garden/buttress.webp" alt="" loading="lazy" decoding="async"></div>
-      <div class="g" data-d="1.9"><img class="g-bough sway" width="1300" height="610" src="assets/garden/bough.webp" alt="" loading="lazy" decoding="async" style="--a:.55;--t:10.5s;--dl:-3s"></div>
-    </div>
-    <div class="atlas-wrap">
-      <figure class="atlas-fig">
-        <div class="atlas-ground" aria-hidden="true"></div>
-        <img class="atlas-ball" width="640" height="640" src="assets/garden/ball.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <canvas id="network-globe" data-style="atlas" role="img" aria-label="The globe Atlas carries, showing Lantern's network cities and the links between them"></canvas>
-        <img class="atlas-statue" width="900" height="1841" src="assets/garden/atlas.webp" alt="A painted marble statue of Atlas carrying the globe, standing in an Italian garden" loading="lazy" decoding="async">
-      </figure>
-      <div class="atlas-copy">
+  <section class="chapter network simple-net is-under" id="network" aria-labelledby="network-title">
+    <div class="net-paper" aria-hidden="true"></div>
+    <div class="net-wrap">
+      <div class="network-head">
         <p class="network-label" id="network-title">Our Network</p>
-        <h2 class="atlas-title">Eleven cities.<br>Six kinds of capital.</h2>
-        <p class="network-note">Wherever you build next, our network is already there.</p>
-        <ul class="atlas-cities">
+        <p class="network-note">Eleven cities. Six kinds of capital. Wherever you build next, our network is already there.</p>
+      </div>
+      <div class="net-globe">
+        <svg class="site-lines" aria-hidden="true" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1440 900">
+        <line class="f" pathLength="1" x1="720" y1="-200" x2="720" y2="1100"></line>
+        <line class="f" pathLength="1" x1="550" y1="-200" x2="550" y2="1100"></line>
+        <line class="f" pathLength="1" x1="890" y1="-200" x2="890" y2="1100"></line>
+        <line class="f" pathLength="1" x1="-200" y1="385" x2="550" y2="385"></line>
+        <line class="f" pathLength="1" x1="890" y1="515" x2="1640" y2="515"></line>
+        <circle class="m" pathLength="1" cx="720" cy="450" r="430"></circle>
+        <circle class="f" pathLength="1" cx="720" cy="450" r="267"></circle>
+        <line class="f" pathLength="1" x1="505" y1="78" x2="935" y2="78"></line>
+        <line class="f" pathLength="1" x1="391" y1="174" x2="1049" y2="174"></line>
+        <line class="f" pathLength="1" x1="316" y1="303" x2="1124" y2="303"></line>
+        <line class="f" pathLength="1" x1="290" y1="450" x2="1150" y2="450"></line>
+        <line class="f" pathLength="1" x1="316" y1="597" x2="1124" y2="597"></line>
+        <line class="f" pathLength="1" x1="391" y1="726" x2="1049" y2="726"></line>
+        <line class="f" pathLength="1" x1="505" y1="822" x2="935" y2="822"></line>
+        <rect class="m" pathLength="1" x="340" y="175" width="210" height="210"></rect>
+        <rect class="m" pathLength="1" x="340" y="175" width="80" height="130"></rect>
+        <rect class="m" pathLength="1" x="340" y="175" width="50" height="50"></rect>
+        <path class="m" pathLength="1" d="M550 385 A210 210 0 0 0 340 175"></path>
+        <rect class="m" pathLength="1" x="890" y="515" width="210" height="210"></rect>
+        <rect class="m" pathLength="1" x="1020" y="595" width="80" height="130"></rect>
+        <rect class="m" pathLength="1" x="1050" y="675" width="50" height="50"></rect>
+        <path class="m" pathLength="1" d="M890 515 A210 210 0 0 0 1100 725"></path>
+        <circle class="f" pathLength="1" cx="720" cy="450" r="568"></circle>
+      </svg>
+        <canvas id="network-globe" data-style="linework" role="img" aria-label="A turning globe showing Lantern's network cities and the links between them"></canvas>
+      </div>
+      <p class="net-hint" aria-hidden="true">Hover a city</p>
+      <ul class="atlas-cities net-cities">
           <li><button type="button" data-city="san-francisco">San Francisco</button></li>
           <li><button type="button" data-city="los-angeles">Los Angeles</button></li>
           <li><button type="button" data-city="vancouver">Vancouver</button></li>
@@ -1293,8 +1307,7 @@ html.at-top .city-backdrop { visibility: hidden; }
           <li><button type="button" data-city="shenzhen">Shenzhen</button></li>
           <li><button type="button" data-city="hong-kong">Hong Kong</button></li>
           <li><button type="button" data-city="shanghai">Shanghai</button></li>
-        </ul>
-      </div>
+      </ul>
     </div>
     <div class="burn-under" aria-hidden="true"></div>
     <canvas class="burn-keep" aria-hidden="true"></canvas>
@@ -1304,8 +1317,7 @@ html.at-top .city-backdrop { visibility: hidden; }
   <div class="garden-pin-hold" aria-hidden="true"></div>
   </div>
 
-  <div class="touch-pin">
-  <section class="chapter connect touch" data-touch="stars" id="connect" aria-labelledby="connect-title">
+    <section class="chapter connect touch" data-touch="stars" id="connect" aria-labelledby="connect-title">
     <svg class="site-lines" aria-hidden="true" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1440 900">
         <line class="f" pathLength="1" x1="720" y1="-200" x2="720" y2="1100"></line>
         <line class="f" pathLength="1" x1="550" y1="-200" x2="550" y2="1100"></line>
@@ -1331,39 +1343,7 @@ html.at-top .city-backdrop { visibility: hidden; }
         <path class="m" pathLength="1" d="M890 515 A210 210 0 0 0 1100 725"></path>
         <circle class="f" pathLength="1" cx="720" cy="450" r="568"></circle>
       </svg>
-    <!-- This section's scene is the night sky (data-touch="stars"), drawn by the script into the canvas below. Its
-         earlier scenes are kept here and switched off: a plain navy ground (data-touch="navy"), the courier in the
-         forest (data-touch="rider") and the scholar's desk (data-touch="desk"). Setting one on the section brings it
-         back; nothing of the two painted ones is fetched meanwhile. -->
-    <div class="sky-bg" aria-hidden="true">
-      <canvas class="sky-canvas"></canvas>
-      <!-- the site's own figures, adrift in the night: the angel and the lantern (near her hand, not on it), Atlas and
-           the globe he has let go of (an old painted one), and the scholar. The script moves them; a
-           nudge of the cursor sends one off. -->
-      <div class="sky-figs">
-        <img class="sf sf-stone sf-angel" data-f="angel" width="631" height="762" src="assets/motion/angel.webp" alt="" loading="lazy" decoding="async">
-        <span class="sf sf-lantern" data-f="lantern"><i class="sf-glow"></i><img width="173" height="367" src="assets/motion/lantern.webp" alt="" loading="lazy" decoding="async"></span>
-        <img class="sf sf-stone sf-atlas" data-f="atlas" width="900" height="1841" src="assets/garden/atlas.webp" alt="" loading="lazy" decoding="async">
-        <img class="sf sf-globe" data-f="globe" width="440" height="440" src="assets/sky/globe.webp" alt="" loading="lazy" decoding="async">
-        <img class="sf sf-stone sf-scholar" data-f="scholar" width="656" height="1120" src="assets/virtue/scholar.webp" alt="" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="touch-bg" aria-hidden="true"><div class="t-art"><div class="t-move"><img class="t-rider" src="assets/touch/rider.jpg" alt="" loading="lazy" decoding="async"><i class="t-glow"></i><i class="t-spark"></i><i class="t-spark"></i><i class="t-spark"></i><i class="t-spark"></i></div><i class="t-mist t-mist-a"></i><i class="t-mist t-mist-b"></i></div></div>
-    <!-- the desk: the painting (with everything that lies flat on it), then each upright thing as its shadow and
-         itself, from the far side of the desk to the near, then the candle's light. data-h is how much nearer a
-         thing's top is to us than its foot (how far it leans); data-st how much of its canvas it stands tall -->
-    <div class="desk-bg" aria-hidden="true">
-      <img class="desk-wood" width="3840" height="2160" src="assets/desk/desk-2880.webp" srcset="assets/desk/desk-1920.webp 1920w, assets/desk/desk-2880.webp 2880w, assets/desk/desk-3840.webp 3840w" sizes="(max-width: 820px) 1700px, 125vw" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-stand dk-s" width="1964" height="1134" src="assets/desk/stand-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-stand" data-h="0.22" data-st="0.485" width="1964" height="1134" src="assets/desk/stand.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-candle dk-s" width="1217" height="1053" src="assets/desk/candle-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-candle" data-h="0.34" data-st="0.637" width="1217" height="1053" src="assets/desk/candle.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-globe dk-s" width="1429" height="1053" src="assets/desk/globe-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-globe" data-h="0.36" data-st="0.641" width="1429" height="1053" src="assets/desk/globe.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-inkwell dk-s" width="1132" height="885" src="assets/desk/inkwell-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-inkwell" data-h="0.26" data-st="0.636" width="1132" height="885" src="assets/desk/inkwell.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-hourglass dk-s" width="916" height="776" src="assets/desk/hourglass-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-hourglass" data-h="0.22" data-st="0.63" width="916" height="776" src="assets/desk/hourglass.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-books dk-s" width="1233" height="858" src="assets/desk/books-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-books" data-h="0.2" data-st="0.61" width="1233" height="858" src="assets/desk/books.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-goblet dk-s" width="717" height="608" src="assets/desk/goblet-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-goblet" data-h="0.16" data-st="0.642" width="717" height="608" src="assets/desk/goblet.webp" alt="" loading="lazy" decoding="async">
-      <img class="dk dk-armillary dk-s" width="1348" height="996" src="assets/desk/armillary-s.webp" alt="" loading="lazy" decoding="async"><img class="dk dk-armillary" data-h="0.3" data-st="0.647" width="1348" height="996" src="assets/desk/armillary.webp" alt="" loading="lazy" decoding="async">
-      <i class="desk-glow"></i>
-    </div>
+    
     <div class="wrap">
       <div class="chapter-head">
         <h2 class="giant" id="connect-title">Stay in touch</h2>
@@ -1380,9 +1360,7 @@ html.at-top .city-backdrop { visibility: hidden; }
       <p class="signup-note" id="signup-note" role="status"></p>
     </div>
   </section>
-  <div class="touch-pin-hold" aria-hidden="true"></div>
-  </div>
-</main>
+  </main>
 
 <div class="city-backdrop" aria-hidden="true"><img data-srcset="assets/city/descent-1080.webp 1080w, assets/city/descent-1920.webp 1920w" sizes="100vw" alt="" decoding="async"><div class="veil"></div></div>
 <footer class="site-footer">

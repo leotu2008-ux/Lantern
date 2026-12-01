@@ -9,7 +9,8 @@ const section = canvas.closest("section") || document.body;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const INK = "22,33,58", AMBER = "195,48,41", GOLD = "176,132,62"; // desk globe: ivory ball, gold land, navy labels. AMBER is now the brand red #c33029, the lantern's own red (the name is historical)
 const ATLAS = canvas.dataset.style === "atlas"; // drawn onto the marble ball Atlas carries
-const AXIS = ATLAS ? 0 : 23.5; // the axis leans like a real desk globe
+const LINE = canvas.dataset.style === "linework"; // the earlier look: a paper ball, navy contour lines, no stand
+const AXIS = ATLAS || LINE ? 0 : 23.5; // the axis leans like a real desk globe
 const proj = geoOrthographic().clipAngle(90).precision(0.6), path = geoPath(proj, ctx);
 const grat = geoGraticule10();
 // every Lantern city lights in turn; label offsets keep the East Coast cluster readable
@@ -49,7 +50,7 @@ function resize() {
   const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth;
   size = w; canvas.width = Math.round(w * dpr); canvas.height = Math.round(w * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  if (ATLAS) proj.translate([w / 2, w / 2]).scale(w * 0.5); else proj.translate([w / 2, w * 0.4]).scale(w * 0.32);
+  if (ATLAS) proj.translate([w / 2, w / 2]).scale(w * 0.5); else if (LINE) proj.translate([w / 2, w / 2]).scale(w * 0.46); else proj.translate([w / 2, w * 0.4]).scale(w * 0.32);
 }
 new ResizeObserver(resize).observe(canvas); resize();
 // the cities light when the globe first comes into view, not at page load
@@ -136,17 +137,23 @@ function frame(now) {
       rot[0] += wrapDeg(aim[0] - rot[0]) * e; rot[1] += (aim[1] - rot[1]) * e; }
     else if (!dragging && !reduce) { rot[0] -= dt * 3.5; rot[1] += (-28 - rot[1]) * (1 - Math.exp(-dt * 1.5)); }
     rot[2] = 0;
+  } else if (aim && !dragging) {
+    const e = 1 - Math.exp(-dt * 4.5); rot[0] += wrapDeg(aim[0] - rot[0]) * e;
+    rot[1] += ((LINE ? aim[1] * .6 : 0) - rot[1]) * e; rot[2] = AXIS;
+    dragOffset = rot[0] - HOME[0] + scrollSpin + idle;
   } else {
   if (!dragging) rot[0] = HOME[0] + dragOffset - scrollSpin - idle; // stays wherever it was dragged
-  rot[1] = 0; rot[2] = AXIS;
+  rot[1] += ((LINE ? -12 : 0) - rot[1]) * (1 - Math.exp(-dt * 3)); rot[2] = AXIS;
   }
   proj.rotate(rot);
   const s = size, r = proj.scale(), [c, cy] = proj.translate(), t = seen ? (now - t0) / 1000 : 0;
   ctx.clearRect(0, 0, s, s);
-  if (!ATLAS) drawStand(c, cy, r);
+  if (!ATLAS && !LINE) drawStand(c, cy, r);
   // the ball: ivory, faintly blush, lit from the upper left
   let g = ctx.createRadialGradient(c - r * .4, cy - r * .45, r * .05, c, cy, r);
   g.addColorStop(0, "#ffffff"); g.addColorStop(.55, "#f6f1ec"); g.addColorStop(1, "#ddd3cc");
+  if (LINE) { g = ctx.createRadialGradient(c - r * .35, cy - r * .4, r * .05, c, cy, r);
+    g.addColorStop(0, "#fffdf6"); g.addColorStop(.65, "#f5efe0"); g.addColorStop(1, "#e6dcc6"); }
   if (!ATLAS) { ctx.fillStyle = g; ctx.beginPath(); path({ type: "Sphere" }); ctx.fill(); }
   ctx.lineWidth = 0.5; ctx.strokeStyle = ATLAS ? "rgba(110,95,80,.16)" : "rgba(120,110,105,.22)"; ctx.beginPath(); path(grat); ctx.stroke();
   // land: dark fill, contour lines, coastline
@@ -154,18 +161,23 @@ function frame(now) {
   const landGold = ctx.createLinearGradient(c - r, cy - r, c + r, cy + r);
   landGold.addColorStop(0, "#e8cf96"); landGold.addColorStop(.45, "#c9a25a"); landGold.addColorStop(.7, "#e3c483"); landGold.addColorStop(1, "#a97f3c");
   for (const k of conts) {
-    const on = hover === k.id, col = on ? AMBER : GOLD;
-    ctx.fillStyle = on ? "rgba(195,48,41,.42)" : ATLAS ? "rgba(150,118,80,.30)" : landGold; ctx.beginPath(); path(k.coastGeo); ctx.fill();
-    ctx.lineWidth = 0.5; ctx.strokeStyle = `rgba(${col},${(on ? .55 : .35) * fade})`; ctx.beginPath(); path(k.linesGeo); ctx.stroke();
-    ctx.lineWidth = on ? 1.1 : 0.7; ctx.strokeStyle = `rgba(${on ? AMBER : ATLAS ? "110,82,52" : "140,100,40"},${on ? 1 : ATLAS ? .55 : .8})`; ctx.beginPath(); path(k.coastGeo); ctx.stroke();
+    const on = hover === k.id, col = on ? AMBER : LINE ? INK : GOLD;
+    ctx.fillStyle = on ? "rgba(195,48,41,.18)" : LINE ? "rgba(251,248,239,.92)" : ATLAS ? "rgba(150,118,80,.30)" : landGold; ctx.beginPath(); path(k.coastGeo); ctx.fill();
+    ctx.lineWidth = 0.5; ctx.strokeStyle = `rgba(${col},${(on ? .55 : LINE ? .42 : .35) * fade})`; ctx.beginPath(); path(k.linesGeo); ctx.stroke();
+    ctx.lineWidth = on ? 1.1 : 0.7; ctx.strokeStyle = `rgba(${on ? AMBER : LINE ? INK : ATLAS ? "110,82,52" : "140,100,40"},${on ? 1 : ATLAS ? .55 : .8})`; ctx.beginPath(); path(k.coastGeo); ctx.stroke();
   }
   // night side: deep night, then three twilight bands (sun 6, 12, 18 degrees below the horizon)
   const sun = subsolar(clockNow()), anti = [sun[0] + 180, -sun[1]];
-  for (const [rad, a] of [[90, .09], [84, .09], [78, .09], [72, .13]]) {
-    ctx.fillStyle = `rgba(14,22,44,${a})`; ctx.beginPath(); path(shade.center(anti).radius(rad)()); ctx.fill();
+  for (const [rad, a] of LINE ? [] : [[90, .09], [84, .09], [78, .09], [72, .13]]) {
+    ctx.fillStyle = `rgba(14,22,44,${LINE ? a * .45 : a})`; ctx.beginPath(); path(shade.center(anti).radius(rad)()); ctx.fill();
   }
   // roundness: shade toward the edge, a soft gloss up top
-  if (!ATLAS) {
+  if (LINE) {
+  g = ctx.createRadialGradient(c - r * .3, cy - r * .35, r * .55, c, cy, r * 1.02);
+  g.addColorStop(0, "rgba(22,33,58,0)"); g.addColorStop(1, "rgba(22,33,58,.1)");
+  ctx.fillStyle = g; ctx.beginPath(); path({ type: "Sphere" }); ctx.fill();
+  ctx.lineWidth = 1; ctx.strokeStyle = "rgba(22,33,58,.45)"; ctx.beginPath(); path({ type: "Sphere" }); ctx.stroke();
+  } else if (!ATLAS) {
   g = ctx.createRadialGradient(c - r * .3, cy - r * .35, r * .5, c, cy, r * 1.02);
   g.addColorStop(0, "rgba(70,45,30,0)"); g.addColorStop(1, "rgba(70,45,30,.22)");
   ctx.fillStyle = g; ctx.beginPath(); path({ type: "Sphere" }); ctx.fill();
@@ -182,7 +194,7 @@ function frame(now) {
     const k = lit(city), ll = [city.lon, city.lat]; if (!k || !visible(ll)) continue;
     const [x, y] = proj(ll), flick = 0.9 + 0.1 * Math.sin(t * 7 + city.lon) * Math.sin(t * 3.1 + city.lat);
     const dark = Math.max(0, Math.min(1, (90 - geoDistance(ll, sun) * R2D) / -12)); // 0 in daylight, 1 once the sun is 12 degrees down
-    const R = r * 0.16 * (1 + 0.5 * Math.max(0, 1 - (t - city.at) / 1.4)) * (1 + 0.7 * dark);
+    const R = r * (LINE ? 0.1 : 0.16) * (1 + 0.5 * Math.max(0, 1 - (t - city.at) / 1.4)) * (1 + 0.7 * dark);
     const glow = ctx.createRadialGradient(x, y, 0, x, y, R);
     glow.addColorStop(0, `rgba(226,104,98,${0.55 * k * flick})`); glow.addColorStop(0.35, `rgba(240,176,170,${0.25 * k * flick})`); glow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, R, 0, 7); ctx.fill();
@@ -211,6 +223,7 @@ function frame(now) {
     ctx.fillStyle = `rgba(195,48,41,${k})`; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
     ctx.strokeStyle = `rgba(${AMBER},${k})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 7); ctx.stroke();
     if (ATLAS && city.id !== focus) continue;
+    if (!ATLAS && focus === city.id) { ctx.strokeStyle = `rgba(${AMBER},.9)`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 9 + 2 * Math.sin(t * 4), 0, 7); ctx.stroke(); }
     if (ATLAS) { ctx.strokeStyle = `rgba(${AMBER},.9)`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 9 + 2 * Math.sin(t * 4), 0, 7); ctx.stroke(); }
     ctx.font = ATLAS ? "600 11px 'Josefin Sans', sans-serif" : "600 9px 'Josefin Sans', sans-serif"; ctx.letterSpacing = "2px"; ctx.textAlign = city.end ? "right" : "left";
     ctx.fillStyle = `rgba(${INK},${hover && hover !== city.c ? .3 : .9 * k})`;
