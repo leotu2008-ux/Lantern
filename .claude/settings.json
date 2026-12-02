@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__HIggsfield__jobs_wait",
+      "mcp__Vercel__list_deployments",
+      "mcp__Notion__notion-fetch",
+      "mcp__Vercel__get_project",
+      "mcp__Vercel__web_fetch_vercel_url",
+      "mcp__Notion__notion-search",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__HIggsfield__models_explore",
+      "mcp__Vercel__list_projects",
+      "mcp__Granola__search_meetings",
+      "mcp__HIggsfield__balance",
+      "mcp__Pitch__read-slides",
+      "mcp__Pitch__read-slide-detail",
+      "mcp__Pitch__search",
+      "mcp__Pitch__get-presentation",
+      "mcp__Pitch__render-presentation"
+    ]
+  }
+}
