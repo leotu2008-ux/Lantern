@@ -1122,7 +1122,8 @@ html.at-top .city-backdrop { visibility: hidden; }
 .connect.touch[data-touch="navy"] { background: #16213a !important; margin-top: 0 !important; color: #f6f1e7; position: relative; z-index: 3; margin-top: 0 !important; }
 
 /* Talent Network application (the section is dark: ivory on near-black) */
-.connect .giant.apply-title, .atlas-page .touch .giant.apply-title { white-space: normal !important; font-size: clamp(34px, 4.8vw, 76px); line-height: 1; max-width: 16ch; margin-inline: auto; }
+.connect .giant.apply-title, .atlas-page .touch .giant.apply-title { white-space: normal !important; font-size: clamp(19px, 4.4vw, 64px); line-height: 1.04; width: max-content; max-width: 94vw; justify-self: center; margin-inline: auto; }
+.apply-title .nobr { white-space: nowrap; }
 form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 228, .06); --ap-line: rgba(243, 238, 228, .38);
   display: grid; gap: 20px; width: min(720px, 100%); padding: 0; background: none; border-radius: 0; text-align: left; }
 .apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -1132,6 +1133,9 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
   width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; border: 1px solid var(--ap-line); border-radius: 0;
   background: var(--ap-field); color: var(--ap-ink); font: 400 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
 .apply textarea { resize: vertical; min-height: 120px; }
+.apply input[type=file] { width: 100%; box-sizing: border-box; padding: 12px 16px; border: 1px dashed var(--ap-line); background: var(--ap-field); color: var(--ap-ink); font: 400 14px/1.4 var(--sans); letter-spacing: 0; text-transform: none; cursor: pointer; }
+.apply input[type=file]::file-selector-button { margin-right: 14px; padding: 8px 14px; border: 0; background: var(--ap-ink); color: #141414; font: 600 11px/1 var(--display); letter-spacing: .18em; text-transform: uppercase; cursor: pointer; }
+.apply input[type=file]:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 .apply input::placeholder, .apply textarea::placeholder { color: var(--ap-muted); opacity: .7; }
 .apply input:focus, .apply textarea:focus { outline: none; border-color: var(--ap-ink); background: rgba(243, 238, 228, .1); }
 .apply input:focus-visible, .apply textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
@@ -1370,7 +1374,7 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
     
     <div class="wrap">
       <div class="chapter-head">
-        <h2 class="giant apply-title" id="connect-title">Apply to the Lantern 00 Talent Network</h2>
+        <h2 class="giant apply-title" id="connect-title">Apply to the <span class="nobr">Lantern&nbsp;00</span><br>Talent Network</h2>
         <div class="chapter-note">
           <h3>A short application. Two minutes.</h3>
           <p>For founders, builders and students who want in. We read every one and reply within two weeks.</p>
@@ -1383,7 +1387,7 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
         </div>
         <div class="apply-row">
           <label><span>School or city</span><input name="where" type="text" required maxlength="120"></label>
-          <label><span>LinkedIn <em>(optional)</em></span><input name="linkedin" type="url" placeholder="https://" maxlength="200"></label>
+          <label><span>LinkedIn</span><input name="linkedin" type="url" placeholder="https://linkedin.com/in/…" required maxlength="200"></label>
         </div>
         <fieldset class="apply-role">
           <legend>I'm applying as</legend>
@@ -1391,6 +1395,7 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
           <label><input type="radio" name="role" value="Team"><span>Someone who wants to join the team</span></label>
           <label><input type="radio" name="role" value="Other"><span>Something else</span></label>
         </fieldset>
+        <label class="apply-file"><span>Resume <em>(PDF, up to 3 MB)</em></span><input name="resume" type="file" accept="application/pdf,.pdf" required></label>
         <label class="apply-wide"><span>What are you building, or what do you want to do with Lantern?</span><textarea name="pitch" rows="4" required maxlength="800" placeholder="A few sentences is plenty."></textarea></label>
         <input class="apply-trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="pill pill-dark" type="submit">Apply</button>
@@ -2006,9 +2011,13 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
         if (bad) bad.focus();
         return;
       }
+      var file = form.elements.resume.files[0];
+      if (!file || !/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { note.textContent = "Attach your resume as a PDF."; form.elements.resume.focus(); return; }
+      if (file.size > 3 * 1024 * 1024) { note.textContent = "Your resume is over 3 MB. Attach a smaller PDF."; form.elements.resume.focus(); return; }
       var btn = form.querySelector("button"), data = Object.fromEntries(new FormData(form));
       btn.disabled = true; note.textContent = "Sending…";
-      fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      new Promise(function (ok, fail) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1]); }; r.onerror = fail; r.readAsDataURL(file); })
+        .then(function (b64) { data.resume = { name: file.name, content: b64 }; return fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); })
         .then(function (r) { if (!r.ok) throw new Error(); form.reset(); note.textContent = "Application received. We'll be in touch."; })
         .catch(function () { note.textContent = "Couldn't send your application. Try again in a moment."; })
         .then(function () { btn.disabled = false; });
