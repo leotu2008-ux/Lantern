@@ -1,0 +1,132 @@
+// Lantern 00 Talent Network application: the form at the bottom of the site posts here.
+// The resume goes to Vercel Blob (an unguessable link), then the application becomes a row in the
+// "Talent Network" database in Lantern 360, written through Lantern 360's connector with a personal token.
+// Environment variables (Vercel project):
+//   BLOB_READ_WRITE_TOKEN  set by the connected Blob store (lantern-talent-resumes)
+//   FOLIO_TOKEN            a Lantern 360 personal token (folio_pat_…), Settings → Tokens
+//   FOLIO_URL              optional, default https://lanternfolio.vercel.app
+//   TALENT_DATABASE        optional, default "Talent Network"
+
+const crypto = require("crypto");
+
+const LIMITS = { name: 100, email: 200, where: 120, linkedin: 200, role: 20, pitch: 800 };
+const MAX_RESUME = 3 * 1024 * 1024; // bytes, after decoding
+const ROLES = { Founder: "Founder", Team: "Join the team", Other: "Other" };
+
+const clean = (v, max) => String(v == null ? "" : v).replace(/\s+$/g, "").slice(0, max);
+
+async function uploadResume(pdf, filename) {
+  const token = process.env.BLOB_READ_WRITE_TOKEN;
+  const storeId = token.split("_")[3] || "";
+  const pathname = `resumes/${filename}`;
+  const r = await fetch(`https://vercel.com/api/blob/?${new URLSearchParams({ pathname })}`, {
+    method: "PUT",
+    body: pdf,
+    headers: {
+      authorization: `Bearer ${token}`,
+      "x-api-version": "13",
+      "x-vercel-blob-store-id": storeId,
+      "x-content-type": "application/pdf",
+      "x-add-random-suffix": "1",
+      "x-vercel-blob-access": "public",
+    },
+  });
+  if (!r.ok) throw new Error(`blob ${r.status} ${await r.text()}`);
+  const out = await r.json();
+  if (!out.url) throw new Error("blob: no url");
+  return out.url;
+}
+
+// One tools/call to Lantern 360's MCP endpoint (stateless, JSON or SSE answer).
+async function folioCall(name, args) {
+  const base = (process.env.FOLIO_URL || "https://lanternfolio.vercel.app").replace(/\/$/, "");
+  const r = await fetch(`${base}/api/mcp`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${process.env.FOLIO_TOKEN}`,
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+  });
+  const raw = await r.text();
+  if (!r.ok) throw new Error(`folio ${r.status} ${raw.slice(0, 300)}`);
+  let msg = null;
+  if ((r.headers.get("content-type") || "").includes("text/event-stream")) {
+    for (const line of raw.split("\n")) {
+      if (!line.startsWith("data:")) continue;
+      try { const m = JSON.parse(line.slice(5)); if (m.id === 1) msg = m; } catch {}
+    }
+  } else {
+    msg = JSON.parse(raw);
+  }
+  if (!msg) throw new Error("folio: no answer");
+  if (msg.error) throw new Error(`folio rpc ${JSON.stringify(msg.error).slice(0, 300)}`);
+  if (msg.result && msg.result.isError) throw new Error(`folio tool ${JSON.stringify(msg.result.content).slice(0, 300)}`);
+  return msg.result;
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  let body = req.body;
+  if (typeof body === "string") {
+    try { body = JSON.parse(body); } catch { body = null; }
+  }
+  if (!body || typeof body !== "object") return res.status(400).json({ error: "Bad request" });
+
+  // bots fill the hidden "company" field; accept quietly and drop it
+  if (body.company) return res.status(200).json({ ok: true });
+
+  const a = {};
+  for (const k of Object.keys(LIMITS)) a[k] = clean(body[k], LIMITS[k]).trim();
+
+  if (!a.name || !a.where || !a.pitch || !a.linkedin) return res.status(400).json({ error: "Missing fields" });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) return res.status(400).json({ error: "Invalid email" });
+  if (!ROLES[a.role]) return res.status(400).json({ error: "Invalid role" });
+  if (!/^https?:\/\//i.test(a.linkedin)) a.linkedin = "https://" + a.linkedin;
+
+  // the resume arrives as { name, content } with content base64; PDFs only
+  const r0 = body.resume;
+  if (!r0 || typeof r0.content !== "string" || typeof r0.name !== "string") return res.status(400).json({ error: "Missing resume" });
+  const pdf = Buffer.from(r0.content, "base64");
+  if (!pdf.length || pdf.length > MAX_RESUME) return res.status(400).json({ error: "Resume must be a PDF up to 3 MB" });
+  if (pdf.subarray(0, 5).toString("latin1") !== "%PDF-") return res.status(400).json({ error: "Resume must be a PDF" });
+
+  if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.FOLIO_TOKEN) {
+    console.error("apply: BLOB_READ_WRITE_TOKEN or FOLIO_TOKEN is not set");
+    return res.status(503).json({ error: "Applications are not set up yet" });
+  }
+
+  const id = crypto.randomUUID();
+  const slug = a.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "applicant";
+
+  try {
+    const resumeUrl = await uploadResume(pdf, `${slug}-resume.pdf`);
+    const today = new Date().toISOString().slice(0, 10);
+    await folioCall("create_rows", {
+      database: process.env.TALENT_DATABASE || "Talent Network",
+      rows: [{
+        title: a.name,
+        external_id: `talent:${id}`,
+        values: {
+          Email: a.email,
+          "School or city": a.where,
+          LinkedIn: a.linkedin,
+          Role: ROLES[a.role],
+          Resume: resumeUrl,
+          Status: "New",
+          Applied: today,
+        },
+        content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n`,
+      }],
+    });
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error("apply: failed", String(err && err.message || err));
+    return res.status(502).json({ error: "Could not send" });
+  }
+};
