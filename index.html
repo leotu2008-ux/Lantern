@@ -1120,6 +1120,30 @@ html.at-top .city-backdrop { visibility: hidden; }
 .simple-net .net-cities button:hover, .simple-net .net-cities button.is-on { color: var(--red); box-shadow: inset 0 -1px 0 currentColor; }
 .garden-run-hold { height: 0 !important; }
 .connect.touch[data-touch="navy"] { background: #16213a !important; margin-top: 0 !important; color: #f6f1e7; position: relative; z-index: 3; margin-top: 0 !important; }
+
+/* Talent Network application (the section is dark: ivory on near-black) */
+.connect .giant.apply-title, .atlas-page .touch .giant.apply-title { white-space: normal !important; font-size: clamp(34px, 4.8vw, 76px); line-height: 1; max-width: 16ch; margin-inline: auto; }
+form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 228, .06); --ap-line: rgba(243, 238, 228, .38);
+  display: grid; gap: 20px; width: min(720px, 100%); padding: 0; background: none; border-radius: 0; text-align: left; }
+.apply-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.apply label, .apply legend { display: grid; gap: 8px; font: 600 11px/1.2 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--ap-muted); }
+.apply label em { font-style: normal; letter-spacing: .1em; text-transform: none; opacity: .8; }
+.apply input[type=text], .apply input[type=email], .apply input[type=url], .apply textarea {
+  width: 100%; box-sizing: border-box; min-height: 50px; padding: 12px 16px; border: 1px solid var(--ap-line); border-radius: 0;
+  background: var(--ap-field); color: var(--ap-ink); font: 400 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }
+.apply textarea { resize: vertical; min-height: 120px; }
+.apply input::placeholder, .apply textarea::placeholder { color: var(--ap-muted); opacity: .7; }
+.apply input:focus, .apply textarea:focus { outline: none; border-color: var(--ap-ink); background: rgba(243, 238, 228, .1); }
+.apply input:focus-visible, .apply textarea:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.apply-role { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.apply-role legend { margin-bottom: 12px; }
+.apply-role label { display: flex; align-items: center; gap: 10px; font: 400 15px/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ap-ink); cursor: pointer; }
+.apply-role input { accent-color: var(--red); width: 16px; height: 16px; margin: 0; }
+.apply-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.apply .pill-dark { justify-self: start; background: var(--ap-ink); color: #141414; border-color: var(--ap-ink); min-width: 160px; }
+.apply .pill-dark:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.apply .pill-dark:disabled { opacity: .6; cursor: default; }
+@media (max-width: 640px) { .apply-row { grid-template-columns: 1fr; } }
 </style>
 <!-- Vercel Web Analytics (the plain-HTML version of the <Analytics/> component): page views, no cookies -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1346,16 +1370,30 @@ html.at-top .city-backdrop { visibility: hidden; }
     
     <div class="wrap">
       <div class="chapter-head">
-        <h2 class="giant" id="connect-title">Stay in touch</h2>
+        <h2 class="giant apply-title" id="connect-title">Apply to the Lantern 00 Talent Network</h2>
         <div class="chapter-note">
-          <h3>Fund 00 is forming.</h3>
-          <p>Leave your email to hear first when applications and the network open.</p>
+          <h3>A short application. Two minutes.</h3>
+          <p>For founders, builders and students who want in. We read every one and reply within two weeks.</p>
         </div>
       </div>
-      <form class="signup" id="signup-form" novalidate>
-        <label class="sr-only" for="signup-email">Email address</label>
-        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-        <button class="pill pill-dark" type="submit">Subscribe</button>
+      <form class="apply" id="apply-form" novalidate>
+        <div class="apply-row">
+          <label><span>Name</span><input name="name" type="text" autocomplete="name" required maxlength="100"></label>
+          <label><span>Email</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <div class="apply-row">
+          <label><span>School or city</span><input name="where" type="text" required maxlength="120"></label>
+          <label><span>LinkedIn <em>(optional)</em></span><input name="linkedin" type="url" placeholder="https://" maxlength="200"></label>
+        </div>
+        <fieldset class="apply-role">
+          <legend>I'm applying as</legend>
+          <label><input type="radio" name="role" value="Founder" required><span>A founder</span></label>
+          <label><input type="radio" name="role" value="Team"><span>Someone who wants to join the team</span></label>
+          <label><input type="radio" name="role" value="Other"><span>Something else</span></label>
+        </fieldset>
+        <label class="apply-wide"><span>What are you building, or what do you want to do with Lantern?</span><textarea name="pitch" rows="4" required maxlength="800" placeholder="A few sentences is plenty."></textarea></label>
+        <input class="apply-trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="pill pill-dark" type="submit">Apply</button>
       </form>
       <p class="signup-note" id="signup-note" role="status"></p>
     </div>
@@ -1956,18 +1994,24 @@ html.at-top .city-backdrop { visibility: hidden; }
     });
   })();
 
-  // "Stay connected" email sign-up. Set SIGNUP_ENDPOINT to a Formspree / Buttondown / Mailchimp form URL.
+  // the Talent Network application: posted to /api/apply (a Vercel function), which emails it to the team
   (function () {
-    var SIGNUP_ENDPOINT = "";
-    var form = document.getElementById("signup-form"), email = document.getElementById("signup-email"), note = document.getElementById("signup-note");
+    var form = document.getElementById("apply-form"), note = document.getElementById("signup-note");
+    if (!form) return;
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (!email.value.trim() || !email.checkValidity()) { note.textContent = "Enter a valid email address."; email.focus(); return; }
-      if (!SIGNUP_ENDPOINT) { note.textContent = "Sign-ups open soon. Follow Lantern 00 on LinkedIn for now."; return; }
-      note.textContent = "Subscribing…";
-      fetch(SIGNUP_ENDPOINT, { method: "POST", headers: { "Accept": "application/json" }, body: new FormData(form) })
-        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); note.textContent = "You're on the list."; })
-        .catch(function () { note.textContent = "Couldn't subscribe you. Try again in a moment."; });
+      if (!form.checkValidity()) {
+        var bad = form.querySelector(":invalid");
+        note.textContent = bad && bad.type === "email" ? "Enter a valid email address." : "Fill in the required fields.";
+        if (bad) bad.focus();
+        return;
+      }
+      var btn = form.querySelector("button"), data = Object.fromEntries(new FormData(form));
+      btn.disabled = true; note.textContent = "Sending…";
+      fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); note.textContent = "Application received. We'll be in touch."; })
+        .catch(function () { note.textContent = "Couldn't send your application. Try again in a moment."; })
+        .then(function () { btn.disabled = false; });
     });
   })();
 
