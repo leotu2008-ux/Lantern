@@ -1395,7 +1395,7 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
           <label><input type="radio" name="role" value="Team"><span>Someone who wants to join the team</span></label>
           <label><input type="radio" name="role" value="Other"><span>Something else</span></label>
         </fieldset>
-        <label class="apply-file"><span>Resume <em>(PDF, up to 3 MB)</em></span><input name="resume" type="file" accept="application/pdf,.pdf" required></label>
+        <label class="apply-file"><span>Resume <em>(optional, PDF up to 3 MB)</em></span><input name="resume" type="file" accept="application/pdf,.pdf"></label>
         <label class="apply-wide"><span>What are you building, or what do you want to do with Lantern?</span><textarea name="pitch" rows="4" required maxlength="800" placeholder="A few sentences is plenty."></textarea></label>
         <input class="apply-trap" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="pill pill-dark" type="submit">Apply</button>
@@ -2012,12 +2012,13 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
         return;
       }
       var file = form.elements.resume.files[0];
-      if (!file || !/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { note.textContent = "Attach your resume as a PDF."; form.elements.resume.focus(); return; }
-      if (file.size > 3 * 1024 * 1024) { note.textContent = "Your resume is over 3 MB. Attach a smaller PDF."; form.elements.resume.focus(); return; }
+      if (file && !/\.pdf$/i.test(file.name) && file.type !== "application/pdf") { note.textContent = "Your resume must be a PDF."; form.elements.resume.focus(); return; }
+      if (file && file.size > 3 * 1024 * 1024) { note.textContent = "Your resume is over 3 MB. Attach a smaller PDF."; form.elements.resume.focus(); return; }
       var btn = form.querySelector("button"), data = Object.fromEntries(new FormData(form));
       btn.disabled = true; note.textContent = "Sending…";
-      new Promise(function (ok, fail) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1]); }; r.onerror = fail; r.readAsDataURL(file); })
-        .then(function (b64) { data.resume = { name: file.name, content: b64 }; return fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); })
+      delete data.resume;
+      new Promise(function (ok, fail) { if (!file) return ok(null); var r = new FileReader(); r.onload = function () { ok(String(r.result).split(",")[1]); }; r.onerror = fail; r.readAsDataURL(file); })
+        .then(function (b64) { if (b64) data.resume = { name: file.name, content: b64 }; return fetch("/api/apply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }); })
         .then(function (r) { if (!r.ok) throw new Error(); form.reset(); note.textContent = "Application received. We'll be in touch."; })
         .catch(function () { note.textContent = "Couldn't send your application. Try again in a moment."; })
         .then(function () { btn.disabled = false; });
