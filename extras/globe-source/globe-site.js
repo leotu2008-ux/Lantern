@@ -223,6 +223,7 @@ function frame(now) {
     ctx.fillStyle = `rgba(195,48,41,${k})`; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
     ctx.strokeStyle = `rgba(${AMBER},${k})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(x, y, 4.6, 0, 7); ctx.stroke();
     if (ATLAS && city.id !== focus) continue;
+    if (LINE && size < 420 && city.id !== focus) continue; // a small globe (phones) names only the city picked in the list, so the East Coast labels never pile up
     if (!ATLAS && focus === city.id) { ctx.strokeStyle = `rgba(${AMBER},.9)`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 9 + 2 * Math.sin(t * 4), 0, 7); ctx.stroke(); }
     if (ATLAS) { ctx.strokeStyle = `rgba(${AMBER},.9)`; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 9 + 2 * Math.sin(t * 4), 0, 7); ctx.stroke(); }
     ctx.font = ATLAS ? "600 11px 'Josefin Sans', sans-serif" : "600 9px 'Josefin Sans', sans-serif"; ctx.letterSpacing = "2px"; ctx.textAlign = city.end ? "right" : "left";

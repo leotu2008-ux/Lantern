@@ -93,7 +93,7 @@ em.s { font-family: var(--serif); font-style: italic; font-weight: 400; letter-s
 .pill-light:hover { border-color: var(--red); color: var(--red); }
 
 /* ---------- Hero: the painting fills the first screen, then the clouds fade into white ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(100svh, 640px); display: grid; grid-template-rows: auto 1fr auto; }
+.hero { position: relative; isolation: isolate; overflow: hidden; min-height: max(100lvh, 640px); display: grid; grid-template-rows: auto 1fr auto; }
 .hero-bg { position: absolute; inset: 0; z-index: -1; container-type: size; background: #44567a; } /* = the painting's misty foot, so its fade has no dark dip */
 /* Classic cover framing: full angel (wings/body/lantern) in view; modest fill, not an aggressive pull. */
 .hero-box {
@@ -246,8 +246,8 @@ form.signup { display: flex; width: min(460px, 100%); padding: 0; gap: 0; backgr
    Scrolling opens the frame to full screen, then the landing text arrives. */
 .stage { position: relative; }
 /* ~40% more scroll dwell so a mouse flick / trackpad swipe can't skip the burn */
-.stage.portal-on { height: 250svh; background: #0B0B0B; }
-.portal-on .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
+.stage.portal-on { height: 250lvh; background: #0B0B0B; }
+.portal-on .hero { position: sticky; top: 0; height: 100lvh; min-height: 0; }
 .portal { display: none; }
 .portal-on .portal { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #F3EEE4; }
 /* Wireframe: one opacity fade (stroke-dash draws thrash Firefox). Globe: one SVG, one transform. */
@@ -268,8 +268,8 @@ form.signup { display: flex; width: min(460px, 100%); padding: 0; gap: 0; backgr
 .portal-paper.gl { background: transparent; }
 .portal-paper.gl.solid { background: #0B0B0B; } /* same tone as the shader's paper, so nothing visibly changes */
 /* Fixed, not absolute: the rotating globe/rays are bigger than the hero, and Firefox re-renders a rotated element
-   through an ancestor overflow clip every frame (~10x frame cost). Same box as the sticky 100svh hero. */
-.portal-art { position: fixed; inset: 0; height: 100svh; will-change: opacity; }
+   through an ancestor overflow clip every frame (~10x frame cost). Same box as the sticky 100lvh hero. */
+.portal-art { position: fixed; inset: 0; height: 100lvh; will-change: opacity; }
 .portal-lantern { position: absolute; left: 50%; top: 50%; width: calc(var(--fw, 340px) * .5); translate: -50% -46%; will-change: transform, opacity; }
 .portal-lantern .lamp { position: relative; display: block; width: 100%; height: auto; transform-origin: 50% 0; animation: sway 4s ease-in-out infinite alternate; }
 .portal-lantern::after { content: ""; position: absolute; left: 50%; top: 44%; width: 100%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,220,170,.65), rgba(242,179,106,.28) 38%, rgba(179,59,36,0) 70%); opacity: calc(var(--flare, 0) * .4); pointer-events: none; }
@@ -312,7 +312,7 @@ form.signup { display: flex; width: min(460px, 100%); padding: 0; gap: 0; backgr
   .hero-sky { transform: translate3d(var(--parallax-x, 0px), var(--parallax-y, 0px), 0) scale(1.12); transform-origin: 30% 38%; }
   .hero-still { object-position: 30% 38%; }
   .hero-tint { background: linear-gradient(to bottom, rgba(8,14,30,.2) 0%, rgba(8,14,30,0) 18%, rgba(68,86,122,0) 70%, rgba(68,86,122,.6) 88%, rgb(68,86,122) 100%); }
-  .hero-main { align-content: end; justify-items: center; text-align: center; padding-block: 28svh 16px; gap: 14px; }
+  .hero-main { align-content: end; justify-items: center; text-align: center; padding-block: 28lvh 16px; gap: 14px; }
   .hero h1 { max-width: 17em; letter-spacing: .04em; font-size: clamp(18px, 4.8vw, 24px); line-height: 1.2; }
   .hero-deck { max-width: 36em; text-align: center; font-size: clamp(14px, 3.6vw, 16px); }
   .hero-foot { padding-bottom: clamp(24px, 4vh, 40px); }
@@ -498,7 +498,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
   display: grid;
   gap: clamp(48px, 7vh, 80px);
   align-content: center;
-  min-height: 100svh;
+  min-height: 100lvh;
   padding-block: clamp(100px, 14vh, 160px) clamp(120px, 16vh, 200px);
 }
 .network-head { display: grid; gap: 14px; justify-items: start; max-width: 40em; }
@@ -583,14 +583,14 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 
 /* Our Network: a pinned stage. The page holds on the globe while scrolling turns it, then moves on. */
 .network { color: #16213a; height: 200vh; } /* one screen of scrolling turns the globe once */
-.network > .wrap { position: sticky; top: 0; height: 100svh; min-height: 0; box-sizing: border-box;
+.network > .wrap { position: sticky; top: 0; height: 100lvh; min-height: 0; box-sizing: border-box;
   display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; align-content: stretch;
   gap: clamp(10px, 2vh, 20px); padding-block: clamp(28px, 6vh, 64px); text-align: center; }
 .network-head { display: grid; gap: 8px; justify-items: center; }
 .network-label { color: rgba(22, 33, 58, .7); }
 .network-note { color: #16213a; font-size: 15px; }
 .network-globe { display: grid; place-items: center; gap: 8px; min-height: 0; width: 100%; }
-.network-globe canvas { height: min(66svh, 88vw); width: auto; aspect-ratio: 1; display: block; cursor: grab; touch-action: pan-y; }
+.network-globe canvas { height: min(66lvh, 88vw); width: auto; aspect-ratio: 1; display: block; cursor: grab; touch-action: pan-y; }
 #globe-label { font: 600 11px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: var(--red); min-height: 1em; }
 .network-cities { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; max-width: 62em; grid-template-columns: none; }
 .network-city { display: inline; }
@@ -605,7 +605,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 .site-lines [pathLength] { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--draw, 1)); }
 .site-lines circle { transform-box: view-box; transform-origin: 720px 450px; transform: rotate(calc(var(--turn, 0) * 1deg)); }
 .network-globe { position: relative; }
-.network-globe .site-lines { width: calc(min(66svh, 88vw) * 1.3); z-index: 0; }
+.network-globe .site-lines { width: calc(min(66lvh, 88vw) * 1.3); z-index: 0; }
 .network-globe canvas, .network-globe #globe-label { position: relative; z-index: 1; }
 .connect { position: relative; overflow: hidden; }
 .connect .site-lines { width: max(1100px, 92vw); z-index: 0; opacity: .8; }
@@ -639,7 +639,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
               linear-gradient(to right, rgba(255,255,255,0) 40%, rgba(255,255,255,.62) 62%, rgba(255,255,255,.7) 100%); }
 .atlas-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: clamp(96px, 16vh, 180px) 24px clamp(80px, 12vh, 140px);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.atlas-fig { position: relative; margin: 0; width: min(100%, 460px, 52svh); justify-self: center; aspect-ratio: 688 / 1024; }
+.atlas-fig { position: relative; margin: 0; width: min(100%, 460px, 52lvh); justify-self: center; aspect-ratio: 688 / 1024; }
 .atlas-statue { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 30px 40px rgba(40,30,20,.22)); }
 /* canvas sits exactly on the marble ball (measured from the statue image) */
 .atlas-fig canvas { position: absolute; left: 18.41%; top: 0.904%; width: 62.14%; height: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
@@ -661,7 +661,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--ink); }
 }
 
 /* Stay in touch: a courier rides through the misty forest with a lantern and a satchel of letters */
-.connect.touch { position: relative; overflow: hidden; min-height: 100svh; display: grid; align-items: center; background: #fff; }
+.connect.touch { position: relative; overflow: hidden; min-height: 100lvh; display: grid; align-items: center; background: #fff; }
 .touch .site-lines { display: none; }
 .touch-bg { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 86%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 86%, transparent 100%); }
 .touch-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s; }
@@ -725,7 +725,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
   .touch-bg { background: linear-gradient(to bottom, rgb(104,88,76), rgb(100,84,72)); }
   .touch-bg img, .touch-bg video, .touch .t-rider { inset: auto 0 0 0; width: 100%; height: 50%; object-fit: cover; object-position: 22% 70%;
     -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
-  .touch[data-touch="rider"] .wrap { padding-block: 70px 52svh; }
+  .touch[data-touch="rider"] .wrap { padding-block: 70px 52lvh; }
 }
 /* the gallop is a dusk painting, so the sign-up over it is always ivory */
 .atlas-page .connect.touch { --connect-bg: #16213a; --connect-ink: #f3eee4; --connect-muted: #e2dccf; --connect-field: rgba(14,22,44,.5); --connect-line: rgba(243,238,228,.55); }
@@ -773,13 +773,13 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
    blended: one copy blacks out the scene underneath where the one on top is still intact, the other blacks out the one
    on top where it has burnt, and the top one is then laid over with "screen", which lets each show exactly where the
    other is black. */
-/* how much scrolling each part takes, in svh; the script reads these. First burn, a short hold with the angel fully
+/* how much scrolling each part takes, in lvh; the script reads these. First burn, a short hold with the angel fully
    revealed and nothing moving (the back-to-top corner appears here), the burn into the courtyard, a longer hold to
    read it, then the burn into the garden; a hold in the garden, and the burn into the desk. The later burns have a
    shorter lead-in (8 instead of 25) before their first grains go; the burn itself is the same 125 in all four. The
    stage below covers the first three; the garden holds itself for the last one (see .garden-run). */
 :root { --burn: 150; --hold: 30; --burn2: 133; --hold2: 50; --burn3: 133; --hold3: 50; --burn4: 133; }
-.stage.portal-on { height: calc((100 + var(--burn) + var(--hold) + var(--burn2) + var(--hold2) + var(--burn3)) * 1svh); }
+.stage.portal-on { height: calc((100 + var(--burn) + var(--hold) + var(--burn2) + var(--hold2) + var(--burn3)) * 1lvh); }
 /* what shows below a pinned scene on phones whose screen is taller than the scene: the angel's own misty blue once
    the black sheet has gone, then the courtyard's floor, then nothing once the garden has arrived */
 .stage.portal-on.lit { background: #44567a; }
@@ -809,8 +809,8 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
    It is pinned at its resting view (its bottom on the bottom of the screen) and, like the garden, starts a little
    lower and slides up as the angel burns away over it. */
 .virtue { position: sticky; top: calc(-1 * var(--virtue-travel, 0px)); z-index: 4; isolation: isolate; overflow: hidden; border-top: 0;
-  min-height: 112svh; display: grid; align-items: end; color: #f4efe4;
-  scroll-margin-top: calc((100 - var(--burn) - var(--hold) - var(--burn2)) * 1svh - 18px); }
+  min-height: 112lvh; display: grid; align-items: end; color: #f4efe4;
+  scroll-margin-top: calc((100 - var(--burn) - var(--hold) - var(--burn2)) * 1lvh - 18px); }
 .virtue.is-under { visibility: hidden; }
 .virtue-bg { position: absolute; inset: 0; z-index: -1; }
 /* The painting is laid out by the script (--sx, --sy, --sw, --sh: where its top left corner sits in the section and how
@@ -846,7 +846,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 /* the words sit in the middle of the screen; the statue stands at the very front of the floor, his plinth just above
    the bottom edge, nearer to us than anything else in the courtyard. That is what lets him be this large: further
    back, at this size, he would be a giant */
-.virtue-wrap { position: relative; box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 100svh; margin: 0 auto; padding: 10svh 24px 1.4svh;
+.virtue-wrap { position: relative; box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 100lvh; margin: 0 auto; padding: 10lvh 24px 1.4lvh;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
 /* behind the words the shade deepens a touch, as a soft cloud with no edge: hardly there, but it steadies the smaller text */
 .virtue-copy::before { content: ""; position: absolute; z-index: -1; inset: -30% -26% -32% -24%; pointer-events: none;
@@ -857,25 +857,25 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 .virtue-text { margin: 0; max-width: 30em; font: 400 clamp(16px, 1.25vw, 18px)/1.6 var(--sans); letter-spacing: .01em; color: rgba(244,239,228,.92); }
 /* up to three quarters of the screen tall. Standing where he does that is a statue of four to five metres, the size
    of the great courtyard and piazza marbles, and a little under twice the potted tree at the edge beside him */
-.virtue-fig { position: relative; margin: 0; justify-self: center; align-self: end; width: min(100%, 430px, 45svh); aspect-ratio: 656 / 1120; }
+.virtue-fig { position: relative; margin: 0; justify-self: center; align-self: end; width: min(100%, 430px, 45lvh); aspect-ratio: 656 / 1120; }
 .virtue-statue { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .virtue-ground { position: absolute; left: -24%; right: -24%; bottom: -1.8%; height: 5.5%; filter: blur(3px);
   background: radial-gradient(ellipse 34% 34% at 50% 44%, rgba(30,22,16,.6), rgba(30,22,16,0) 72%), radial-gradient(ellipse 50% 50% at 50% 50%, rgba(30,22,16,.34), rgba(30,22,16,.1) 50%, rgba(30,22,16,0) 76%); }
 @media (max-width: 820px) {
   /* phones: the words on top in the shade, the scholar below them, all within one screen */
-  .virtue-wrap { grid-template-columns: 1fr; justify-items: center; align-content: space-between; gap: 18px; padding: 14svh 24px 1.6svh; }
+  .virtue-wrap { grid-template-columns: 1fr; justify-items: center; align-content: space-between; gap: 18px; padding: 14lvh 24px 1.6lvh; }
   .virtue-copy { justify-items: center; text-align: center; gap: 12px; }
   .virtue-copy::before { inset: -22% -14% -24%; }
   .virtue-text { font-size: 15px; line-height: 1.5; }
-  .virtue-fig { width: min(46vw, 22svh); }
+  .virtue-fig { width: min(46vw, 22lvh); }
   .virtue-objects .vo-phone { display: block; }
 }
 
 /* the garden is held under the courtyard for the last burn, but not frozen. It is held at its resting view (scrolled up
    by --garden-travel, which the script measures) and the script starts it that far lower, at its treetops, then slides
    it up as the burn climbs. So the burn ends on the resting view with nothing left to undo, and the page carries on. */
-.garden-pin { margin-top: calc((100 + var(--burn3)) * -1svh - var(--garden-travel, 0px)); }
-.garden-pin-hold { height: calc(var(--burn3) * 1svh); }
+.garden-pin { margin-top: calc((100 + var(--burn3)) * -1lvh - var(--garden-travel, 0px)); }
+.garden-pin-hold { height: calc(var(--burn3) * 1lvh); }
 /* Two holds, one inside the other. .garden-run is held at the view the burn arrives on while the courtyard burns away
    over it. Then it scrolls on (on phones the garden is taller than the screen, and the rest of it goes by), until the
    garden itself is held with its bottom on the bottom of the screen (--garden-end, measured in script) for a pause
@@ -884,9 +884,9 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 /* .garden-run is a layer above the last section and, with its spacer, lies right over it: only the garden itself may
    take the pointer, or the email form underneath could not be clicked */
 .garden-run > section { pointer-events: auto; }
-.garden-run-hold { height: calc((var(--hold3) + var(--burn4)) * 1svh); }
+.garden-run-hold { height: calc((var(--hold3) + var(--burn4)) * 1lvh); }
 /* opening the page at #network lands where the burn has just finished, not where the garden is still covered */
-.network.atlas-net { position: sticky; top: calc(-1 * var(--garden-end, 0px)); scroll-margin-top: calc(var(--burn3) * -1svh - 18px - var(--garden-travel, 0px)); }
+.network.atlas-net { position: sticky; top: calc(-1 * var(--garden-end, 0px)); scroll-margin-top: calc(var(--burn3) * -1lvh - 18px - var(--garden-travel, 0px)); }
 .atlas-net.is-under { visibility: hidden; }
 .atlas-net.is-under .sway, .atlas-net.is-under .g-sky { animation-play-state: paused; }
 
@@ -925,7 +925,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 /* room above the statue for the treetops */
 .atlas-net .atlas-wrap { padding-top: calc(1.16 * var(--u)); }
 /* the statue: a painted cut-out with a hole where the ball was, so the live globe shows through behind his hands */
-.atlas-net .atlas-fig { width: min(100%, 400px, 40svh); aspect-ratio: 987 / 2019; will-change: transform; }
+.atlas-net .atlas-fig { width: min(100%, 400px, 40lvh); aspect-ratio: 987 / 2019; will-change: transform; }
 /* he stands in the same soft shade as the garden, a touch dimmer than studio-white marble */
 .atlas-net .atlas-statue, .atlas-net .atlas-ball { filter: brightness(.92); }
 .atlas-net .atlas-statue { pointer-events: none; }
@@ -959,13 +959,13 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
    that burns, a little lower than its resting view, and slides up as the burn climbs.
    The section's old scene, the courier riding through the forest (.touch-bg), is kept: set data-touch="rider" on the
    section to have it back in place of the desk. */
-.touch-pin { position: relative; z-index: 0; margin-top: calc((100 + var(--burn4)) * -1svh - var(--touch-travel, 0px)); }
-.touch-pin-hold { height: calc(var(--burn4) * 1svh); }
+.touch-pin { position: relative; z-index: 0; margin-top: calc((100 + var(--burn4)) * -1lvh - var(--touch-travel, 0px)); }
+.touch-pin-hold { height: calc(var(--burn4) * 1lvh); }
 .atlas-page .touch-pin > .connect.touch { position: sticky; top: calc(-1 * var(--touch-travel, 0px)); z-index: 0; margin-top: 0; padding-top: 0; }
 .connect.touch.is-under { visibility: hidden; }
 .desk-bg { display: none; }
 .touch[data-touch="desk"] .touch-bg { display: none; }
-.atlas-page .connect.touch[data-touch="desk"] { min-height: 112svh; align-items: end; background: #0d0907;
+.atlas-page .connect.touch[data-touch="desk"] { min-height: 112lvh; align-items: end; background: #0d0907;
   --connect-bg: #1d120c; --connect-ink: #f4efe4; --connect-muted: rgba(244,239,228,.82); --connect-field: rgba(20,12,8,.5); --connect-line: rgba(244,239,228,.5); }
 .touch[data-touch="desk"] .desk-bg { display: block; position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 /* The painting is laid out by the script (--sx, --sy, --sw, --sh, as in the courtyard), which also draws it through a
@@ -999,10 +999,10 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 @media (prefers-reduced-motion: reduce) { .desk-glow { animation: none; } }
 /* behind the words the wood is a touch deeper, as a soft cloud with no edge; and the floor falls into shadow toward the footer */
 .desk-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 34% 34% at 50% calc(100% - 46svh), rgba(8,5,3,.5), rgba(8,5,3,.3) 50%, rgba(8,5,3,0) 100%),
-              linear-gradient(to bottom, rgba(18,11,7,0) calc(100% - 4svh), rgba(21,14,10,.85) 100%); }
+  background: radial-gradient(ellipse 34% 34% at 50% calc(100% - 46lvh), rgba(8,5,3,.5), rgba(8,5,3,.3) 50%, rgba(8,5,3,0) 100%),
+              linear-gradient(to bottom, rgba(18,11,7,0) calc(100% - 4lvh), rgba(21,14,10,.85) 100%); }
 /* the words: centred on the full width, on the clear wood in the middle of the desk */
-.atlas-page .touch[data-touch="desk"] .wrap { display: grid; box-sizing: border-box; width: 100%; max-width: 700px; min-height: 100svh; margin: 0 auto; padding-block: 14svh 16svh;
+.atlas-page .touch[data-touch="desk"] .wrap { display: grid; box-sizing: border-box; width: 100%; max-width: 700px; min-height: 100lvh; margin: 0 auto; padding-block: 14lvh 16lvh;
   align-content: center; justify-items: center; text-align: center; gap: 26px; }
 .atlas-page .touch[data-touch="desk"] .chapter-head { gap: 16px; }
 .atlas-page .touch[data-touch="desk"] .giant { font-size: clamp(32px, 4.1vw, 66px); line-height: 1.04; }
@@ -1024,7 +1024,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
    lantern is the one warm light, and its glow falls on whatever drifts near it. The script places and turns them
    (until it has, they stay hidden). --k is a figure's height as a share of the screen's. */
 .sky-figs { position: absolute; inset: 0; pointer-events: none; --m: 1; }
-.sky-figs .sf { position: absolute; left: 0; top: 0; height: calc(var(--k) * var(--m) * 100svh); width: auto; max-width: none; opacity: 0; will-change: transform; transition: opacity 1.6s ease; }
+.sky-figs .sf { position: absolute; left: 0; top: 0; height: calc(var(--k) * var(--m) * 100lvh); width: auto; max-width: none; opacity: 0; will-change: transform; transition: opacity 1.6s ease; }
 .sky-figs.on .sf { opacity: 1; }
 .sf-stone { filter: brightness(.6) saturate(.5) contrast(1.05) drop-shadow(0 0 12px rgba(140,160,215,.14)); }
 .sf-angel { --k: 0.25; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 26%), linear-gradient(to bottom, transparent 0, #000 10%); mask-image: linear-gradient(to right, transparent 0, #000 26%), linear-gradient(to bottom, transparent 0, #000 10%);
@@ -1041,11 +1041,11 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
 @media (prefers-reduced-motion: reduce) { .sf-glow { animation: none; } .sky-figs .sf { transition: none; } }
 @media (max-width: 820px) { .sky-figs { --m: 0.66; } }
 .sky-bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,.7) 90%, #000 100%); }
-.atlas-page .connect.touch[data-touch="navy"] { min-height: 100svh; align-items: center; background: #16213a;
+.atlas-page .connect.touch[data-touch="navy"] { min-height: 100lvh; align-items: center; background: #16213a;
   --connect-bg: #16213a; --connect-ink: #f3eee4; --connect-muted: #cdd4e2; --connect-field: rgba(243,238,228,.06); --connect-line: rgba(243,238,228,.45); }
-.atlas-page .connect.touch[data-touch="stars"] { min-height: 100svh; align-items: center; background: #000;
+.atlas-page .connect.touch[data-touch="stars"] { min-height: 100lvh; align-items: center; background: #000;
   --connect-bg: #04060b; --connect-ink: #f3eee4; --connect-muted: #c9d0e0; --connect-field: rgba(7,10,20,.5); --connect-line: rgba(243,238,228,.42); }
-.atlas-page .touch:is([data-touch="navy"], [data-touch="stars"]) .wrap { display: grid; box-sizing: border-box; width: 100%; max-width: 700px; min-height: 100svh; margin: 0 auto; padding-block: 14svh;
+.atlas-page .touch:is([data-touch="navy"], [data-touch="stars"]) .wrap { display: grid; box-sizing: border-box; width: 100%; max-width: 700px; min-height: 100lvh; margin: 0 auto; padding-block: 14lvh;
   align-content: center; justify-items: center; text-align: center; gap: 26px; }
 .atlas-page .touch:is([data-touch="navy"], [data-touch="stars"]) .chapter-head { gap: 16px; }
 .atlas-page .touch:is([data-touch="navy"], [data-touch="stars"]) .giant { font-size: clamp(32px, 4.1vw, 66px); line-height: 1.04; }
@@ -1073,7 +1073,7 @@ html.is-night .touch .signup input, html.is-night .connect .signup input:focus {
   .dk-candle { --x: 0.575; --y: 0.285; --k: 0.30; }
   .dk-globe  { --x: 0.425; --y: 0.30; --k: 0.27; }
   .desk-glow { left: calc(var(--sx, 0px) + 0.575 * var(--sw, 100%)); top: calc(var(--sy, 0px) + 0.11 * var(--sh, 100%)); }
-  .atlas-page .touch[data-touch="desk"] .wrap { padding-block: 30svh 26svh; gap: 20px; }
+  .atlas-page .touch[data-touch="desk"] .wrap { padding-block: 30lvh 26lvh; gap: 20px; }
 }
 
 /* keyboard users can see where they are */
@@ -1100,17 +1100,17 @@ body { background: #0B0B0B; }
 html.at-top .city-backdrop { visibility: hidden; }
 
 /* Our Network as it was: Athens in the haze, the globe in its linework, the cities in a row */
-.simple-net { color: #16213a; height: 100svh !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; background: #e9eef3; }
+.simple-net { color: #16213a; height: 100lvh !important; min-height: 0 !important; padding: 0 !important; overflow: hidden; background: #e9eef3; }
 .simple-net .net-paper { position: absolute; inset: 0; background: url(assets/city/athens-day.webp) 50% 100% / cover no-repeat; }
 .simple-net .net-paper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,.62), rgba(255,255,255,.48) 55%, rgba(255,255,255,.4)); }
-.simple-net .net-wrap { position: relative; z-index: 1; height: 100svh; box-sizing: border-box; padding: clamp(22px, 4svh, 44px) 24px clamp(22px, 4svh, 40px);
-  display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; gap: clamp(8px, 1.6svh, 16px); text-align: center; }
+.simple-net .net-wrap { position: relative; z-index: 1; height: 100lvh; box-sizing: border-box; padding: clamp(22px, 4lvh, 44px) 24px clamp(22px, 4lvh, 40px);
+  display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; align-items: center; gap: clamp(8px, 1.6lvh, 16px); text-align: center; }
 .simple-net .network-head { display: grid; gap: 8px; justify-items: center; max-width: 34em; }
 .simple-net .network-label { margin: 0; font: 600 12px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: rgba(22,33,58,.7); }
 .simple-net .network-note { margin: 0; font-size: 15px; line-height: 1.5; color: #16213a; }
 .simple-net .net-globe { position: relative; display: grid; place-items: center; height: 100%; min-height: 0; width: 100%; }
-.simple-net .net-globe canvas { position: relative; z-index: 1; height: min(56svh, 86vw); width: auto; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
-.simple-net .site-lines { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(min(56svh, 86vw) * 1.6); height: auto; pointer-events: none; overflow: visible; z-index: 0; }
+.simple-net .net-globe canvas { position: relative; z-index: 1; width: min(56lvh, 86vw); height: auto; max-width: 100%; aspect-ratio: 1; cursor: grab; touch-action: pan-y; }
+.simple-net .site-lines { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: calc(min(56lvh, 86vw) * 1.6); height: auto; pointer-events: none; overflow: visible; z-index: 0; }
 .simple-net .site-lines * { fill: none; stroke: #16213a; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .simple-net .site-lines .f { stroke-opacity: .16; } .simple-net .site-lines .m { stroke-opacity: .3; }
 .simple-net .net-hint { margin: 0; font: 600 11px/1 var(--display); letter-spacing: .34em; text-transform: uppercase; color: var(--red); }
@@ -1681,7 +1681,7 @@ form.apply { --ap-ink: #f3eee4; --ap-muted: #a8b4c8; --ap-field: rgba(243, 238, 
     function update() {
       queued = false;
       var vh = hero.clientHeight, total = BURN * vh, total2 = BURN2 * vh, total3 = BURN3 * vh, y = -stage.getBoundingClientRect().top;
-      // The first holes appear at b≈0.14 (input 0.29). Reach it in the first 25svh of the 150svh scroll
+      // The first holes appear at b≈0.14 (input 0.29). Reach it in the first 25lvh of the 150lvh scroll
       // so the lantern-brightening lead-in is short, and give the burn itself the rest.
       var Q0 = 0.29;
       // ease in only: the reveal keeps moving to its last frame, so the landing scrolls on as soon as it is open
