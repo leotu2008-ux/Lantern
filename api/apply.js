@@ -1,11 +1,16 @@
 // Lantern 00 Talent Network application: the form at the bottom of the site posts here.
-// The resume goes to Vercel Blob (an unguessable link), then the application becomes a row in the
+// The resume is optional; one that is attached goes to Vercel Blob (an unguessable link), then the application becomes a row in the
 // "Talent Network" database in Lantern 360, written through Lantern 360's connector with a personal token.
 // Environment variables (Vercel project):
 //   BLOB_READ_WRITE_TOKEN  set by the connected Blob store (lantern-talent-resumes)
 //   FOLIO_TOKEN            a Lantern 360 personal token (folio_pat_…), Settings → Tokens
 //   FOLIO_URL              optional, default https://lanternfolio.vercel.app
 //   TALENT_DATABASE        optional, default "Talent Network"
+// Optional, all three together: an email to the team for each application, sent through Resend.
+//   RESEND_API_KEY         a Resend API key
+//   APPLY_NOTIFY_TO        who is told (one address, or several separated by commas)
+//   APPLY_NOTIFY_FROM      the sender, on a domain verified in Resend, e.g. "Lantern 00 <applications@example.com>"
+//   TALENT_DATABASE_URL    optional, the link the email gives to the database (default: Lantern 360's home)
 
 const crypto = require("crypto");
 
@@ -66,6 +71,39 @@ async function folioCall(name, args) {
   return msg.result;
 }
 
+// Tells the team by email that an application arrived. The application is already saved when this runs, so a failure
+// here is logged and never fails the request. Does nothing unless the three variables above are set.
+async function notifyTeam(a, hasResume) {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.APPLY_NOTIFY_FROM;
+  const to = (process.env.APPLY_NOTIFY_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!key || !from || !to.length) return;
+  const oneLine = (v) => String(v).replace(/\s+/g, " ").trim();
+  const link = process.env.TALENT_DATABASE_URL || (process.env.FOLIO_URL || "https://lanternfolio.vercel.app").replace(/\/$/, "");
+  const text = [
+    `${oneLine(a.name)} applied to the Lantern 00 Talent Network.`,
+    "",
+    `Applying as: ${ROLES[a.role]}`,
+    `School or city: ${oneLine(a.where)}`,
+    `Email: ${a.email}`,
+    `LinkedIn: ${a.linkedin}`,
+    `Resume: ${hasResume ? "attached" : "none"}`,
+    "",
+    `The full application is in Lantern 360: ${link}`,
+    "",
+  ].join("\n");
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+      body: JSON.stringify({ from, to, reply_to: a.email, subject: `New Talent Network application: ${oneLine(a.name)}`, text }),
+    });
+    if (!r.ok) console.error("apply: notify failed", r.status, (await r.text()).slice(0, 200));
+  } catch (err) {
+    console.error("apply: notify failed", String(err && err.message || err));
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -89,14 +127,16 @@ module.exports = async (req, res) => {
   if (!ROLES[a.role]) return res.status(400).json({ error: "Invalid role" });
   if (!/^https?:\/\//i.test(a.linkedin)) a.linkedin = "https://" + a.linkedin;
 
-  // the resume arrives as { name, content } with content base64; PDFs only
+  // the resume is optional; when attached it arrives as { name, content } with content base64; PDFs only
   const r0 = body.resume;
-  if (!r0 || typeof r0.content !== "string" || typeof r0.name !== "string") return res.status(400).json({ error: "Missing resume" });
-  const pdf = Buffer.from(r0.content, "base64");
-  if (!pdf.length || pdf.length > MAX_RESUME) return res.status(400).json({ error: "Resume must be a PDF up to 3 MB" });
-  if (pdf.subarray(0, 5).toString("latin1") !== "%PDF-") return res.status(400).json({ error: "Resume must be a PDF" });
+  let pdf = null;
+  if (r0 && typeof r0.content === "string" && r0.content) {
+    pdf = Buffer.from(r0.content, "base64");
+    if (!pdf.length || pdf.length > MAX_RESUME) return res.status(400).json({ error: "Resume must be a PDF up to 3 MB" });
+    if (pdf.subarray(0, 5).toString("latin1") !== "%PDF-") return res.status(400).json({ error: "Resume must be a PDF" });
+  }
 
-  if (!process.env.BLOB_READ_WRITE_TOKEN || !process.env.FOLIO_TOKEN) {
+  if ((pdf && !process.env.BLOB_READ_WRITE_TOKEN) || !process.env.FOLIO_TOKEN) {
     console.error("apply: BLOB_READ_WRITE_TOKEN or FOLIO_TOKEN is not set");
     return res.status(503).json({ error: "Applications are not set up yet" });
   }
@@ -105,7 +145,7 @@ module.exports = async (req, res) => {
   const slug = a.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "applicant";
 
   try {
-    const resumeUrl = await uploadResume(pdf, `${slug}-resume.pdf`);
+    const resumeUrl = pdf ? await uploadResume(pdf, `${slug}-resume.pdf`) : null;
     const today = new Date().toISOString().slice(0, 10);
     await folioCall("create_rows", {
       database: process.env.TALENT_DATABASE || "Talent Network",
@@ -117,13 +157,14 @@ module.exports = async (req, res) => {
           "School or city": a.where,
           LinkedIn: a.linkedin,
           Role: ROLES[a.role],
-          Resume: resumeUrl,
+          ...(resumeUrl ? { Resume: resumeUrl } : {}),
           Status: "New",
           Applied: today,
         },
         content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n`,
       }],
     });
+    await notifyTeam(a, !!resumeUrl);
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error("apply: failed", String(err && err.message || err));
