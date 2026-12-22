@@ -1,5 +1,20 @@
 # Lantern 00
 
+Website for Lantern 00, a global venture studio currently headquartered in Vancouver.
+
+## The homepage (since December 2026)
+
+`index.html` is the whole site: one off-white screen with a lantern drawn in text characters, four lines of copy, and the Talent Network application in a pop-up window. There is no build step and nothing to install. Open the file in a browser.
+
+- **Copy and links**: plain HTML in `<div class="copy">` and in the `<footer>`.
+- **The lantern**: the drawing is the text inside `<span class="ink">`, 46 characters wide and 40 rows tall, made only of the characters `:;+*?%S#@`. The script under it reads that text, so editing the drawing changes what is animated. The lantern sways, can be pushed with the cursor or a finger, and pressing it turns the page dark, where it glows. Its speeds and strengths are the variables near the top of that script. With reduced motion turned on it stays still, and with scripts off the drawing simply shows.
+- **Colours**: the tokens at the top of the `<style>` block (`--paper`, `--ink`, `--grey`, and `--lamp` and `--glow` for the lit lantern), once for day and once under `:root.night`.
+- **The application form**: the word "here" opens it, and `lantern.ventures/#apply` opens it directly. It posts to `/api/apply` (`api/apply.js`, a Vercel function) with the same fields as before: `name`, `email`, `where`, `linkedin`, `role`, `pitch`, an optional `resume`, and the hidden `company` field that catches bots. A copy opened from disk (`file://`) shows the form but does not send it.
+
+The page before this one, the "Renaissance edition" with the painted angel, is in the git history (its last commit is `61fd858`). Its pictures are still under `assets/`, and everything below this line describes that page.
+
+---
+
 Website for Lantern 00, a student-run angel fund. White "Renaissance edition" layout: the hero is a painted angel carrying the lantern (`assets/angel-hero.jpg`, built from `extras/angel-source.jpg`) that dissolves through the clouds into the page.
 
 It's a single static page: `index.html`. No build step. Open it in a browser, or host it on GitHub Pages / Vercel / Netlify.
