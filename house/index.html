@@ -10,7 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://house.lantern.ventures/">
 <meta property="og:site_name" content="Lantern House">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://lantern.ventures/assets/og-house.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lantern House in heavy red capitals on cream paper patterned with small text-character lanterns. January 2 to 5 2027, Vancouver BC.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://lantern.ventures/assets/og-house.png">
 <link rel="canonical" href="https://house.lantern.ventures/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon-dark.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon-light.svg" media="(prefers-color-scheme: dark)">
@@ -35,6 +40,7 @@
   --display: Poppins, "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
   --edge: clamp(20px, 3.2vw, 56px);
+  --big: clamp(56px, min(16.3vw, 23vh), 330px);   /* the title: as wide as the poster sets it, but never so tall that a wide screen is all title */
   color-scheme: light;
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -47,7 +53,8 @@ a[href]:hover { color: var(--red); }
 a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 /* The field: the posters' paper, rows of small ASCII lanterns caught mid-swing, drifting sideways.
-   Real text, built by the script from the same drawing the homepage lantern uses. */
+   Real text, built by the script from the same drawing the homepage lantern uses, with the two
+   partner marks hung among them. */
 .field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: var(--red); opacity: .3; -webkit-user-select: none; user-select: none; }
 .field pre { margin: 0; width: max-content; font: 400 12px/12px var(--mono); letter-spacing: 0; white-space: pre; will-change: transform; animation: drift 90s linear infinite; }
 .field pre:nth-child(even) { animation-direction: reverse; }
@@ -56,19 +63,22 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 .hero, main, footer { position: relative; z-index: 1; }
 
 /* The poster, as the top of the page. */
-.hero { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; padding: var(--edge) var(--edge) 0; color: var(--red); overflow: hidden; overflow: clip; }
+.hero { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; padding: var(--edge) var(--edge) clamp(24px, 4vw, 56px); color: var(--red); overflow: hidden; overflow: clip; }
 .meta { display: flex; justify-content: space-between; gap: 16px; margin: 0; }
-.meta p, .by { margin: 0; font: 400 clamp(13px, 1.9vw, 26px)/1.22 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+.meta p, .by, .tag { margin: 0; font: 400 clamp(13px, 1.9vw, 26px)/1.22 var(--display); letter-spacing: .01em; text-transform: uppercase; }
 .by { margin-top: auto; padding-top: 14vh; }
-.stack { margin: clamp(16px, 2.6vw, 40px) 0 0; max-height: 4.42em; overflow: hidden; font: 800 clamp(56px, 17.6vw, 330px)/.82 var(--display); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; }
+.poster { position: relative; margin-top: clamp(16px, 2.6vw, 40px); }
+.stack { margin: 0 calc(-1 * var(--edge)) 0 0; padding-bottom: .12em; overflow: hidden;   /* runs to the screen's right edge, so the last step is cut by the page as on the poster */ font: 800 var(--big)/.82 var(--display); letter-spacing: -.055em; text-transform: uppercase; white-space: nowrap; }
 .stack span { display: block; }
 .stack .p1 { margin-left: -.035em; }
-.stack .p2 { margin-left: .66em; }
-.stack .p3 { margin-left: 2.55em; }
+.stack .p2 { margin-left: .72em; }
+.stack .p3 { margin-left: 2.66em; }
+.stack .p4 { margin-left: 4.6em; }
+.tag { position: absolute; left: 0; bottom: calc(var(--big) * .62); }
 
 /* Below the poster: the site's own voice, in windows that sit on the field. */
 main { width: 100%; max-width: 688px; margin: 0 auto; padding: 72px 24px 24px; box-sizing: border-box; display: grid; gap: 56px; }
-.win { background: var(--paper); }
+.win { background: var(--paper); box-shadow: 0 0 0 14px var(--paper); }   /* a margin of clear paper, so the field stops short of the frame */
 .frame { display: grid; grid-template-columns: 1ch minmax(0, 1fr) 1ch; grid-template-rows: auto minmax(0, 1fr) auto; font: 400 13px/16px var(--mono); }
 .bar, .foot { grid-column: 1 / -1; display: flex; white-space: pre; }
 .bar h2 { margin: 0; font: inherit; }
@@ -91,7 +101,19 @@ main { width: 100%; max-width: 688px; margin: 0 auto; padding: 72px 24px 24px; b
 
 @media (max-width: 480px) { .pane { padding: 18px 14px 22px; } }
 
-/* Who is behind it, and the ways in: names joined to a role by a run of dots. */
+/* Who is behind it: the three marks as on the poster, re-read through the same characters as the lanterns.
+   Set at 16px and scaled down, like the homepage lantern, so a minimum-font-size setting can't blow them up. */
+.marks { --k: .27; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 10px 0 0; padding: 0; list-style: none; }
+.marks li { flex: 1 1 0; min-width: 0; }
+.marks a { display: block; text-decoration: none; }
+.mark { display: block; position: relative; width: calc(var(--c) * 9.6px * var(--k)); height: calc(552px * var(--k)); margin: 0 auto 14px; color: var(--red); }
+.mark span { position: absolute; top: 0; left: 0; display: block; font: 400 16px/13.7931px var(--mono); letter-spacing: 0; white-space: pre; text-align: left; transform: scale(var(--k)); transform-origin: 0 0; -webkit-user-select: none; user-select: none; }
+.cap { display: block; text-align: center; font: 400 12px/18px var(--mono); text-wrap: balance; }
+.cap small { display: block; font-size: 11px; color: var(--grey); }
+.marks a:hover .cap small { color: var(--red); }
+@media (max-width: 560px) { .marks { --k: .165; gap: 6px; } .cap { font-size: 11px; line-height: 16px; } .cap small { font-size: 10px; } }
+
+/* The ways in: a line joined to its arrow by a run of dots. */
 .rows { margin: 0; padding: 0; list-style: none; }
 .rows a, .rows .row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
 .rows .who { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -106,11 +128,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
 
 /* The poster arrives a line at a time. Without script, or with reduced motion, it is simply there. */
-.js .meta, .js .by, .js .stack span { animation: arrive .8s cubic-bezier(.2, .7, .2, 1) both; }
+.js .meta, .js .by, .js .tag, .js .stack span { animation: arrive .8s cubic-bezier(.2, .7, .2, 1) both; }
 .js .by { animation-delay: .12s; }
 .js .stack .p1 { animation-delay: .22s; }
 .js .stack .p2 { animation-delay: .36s; }
 .js .stack .p3 { animation-delay: .5s; }
+.js .stack .p4 { animation-delay: .64s; }
+.js .tag { animation-delay: .8s; }
 @keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
 </style>
 </head>
@@ -121,7 +145,10 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
 <header class="hero">
   <div class="meta"><p>January 2 – 5 2027</p><p>Vancouver BC</p></div>
   <p class="by">Lantern 00<br>Play By The Sandbox<br>Young Guns Studio</p>
-  <h1 class="stack"><span class="p1">Lantern</span><span class="p1">House</span><span class="p2" aria-hidden="true">Lantern</span><span class="p2" aria-hidden="true">House</span><span class="p3" aria-hidden="true">Lantern</span><span class="p3" aria-hidden="true">House</span></h1>
+  <div class="poster">
+  <h1 class="stack"><span class="p1">Lantern</span><span class="p1">House</span><span class="p2" aria-hidden="true">Lantern</span><span class="p2" aria-hidden="true">House</span><span class="p3" aria-hidden="true">Lantern</span><span class="p3" aria-hidden="true">House</span><span class="p4" aria-hidden="true">Lantern</span><span class="p4" aria-hidden="true">House</span></h1>
+  <p class="tag">For founders,<br>built by founders</p>
+  </div>
 </header>
 
 <main>
@@ -148,10 +175,124 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
         <h3>the house is by</h3>
-        <ul class="rows">
-          <li><a href="https://lantern.ventures" target="_blank" rel="noopener"><span class="who">lantern 00</span><span class="dots" aria-hidden="true"></span><span class="what">venture studio ↗</span></a></li>
-          <li><a href="https://www.ygstudio.ca/build-club" target="_blank" rel="noopener"><span class="who">young guns studio</span><span class="dots" aria-hidden="true"></span><span class="what">hosting partner ↗</span></a></li>
-          <li><a href="https://www.playbythesandbox.ca/" target="_blank" rel="noopener"><span class="who">play by the sandbox</span><span class="dots" aria-hidden="true"></span><span class="what">media partner ↗</span></a></li>
+        <ul class="marks">
+          <li><a href="https://www.ygstudio.ca/build-club" target="_blank" rel="noopener"><span class="mark" data-art="yg" style="--c:61" aria-hidden="true"><span>
+                                       =-
+                                    -==*#*=
+                                  -====*####+-
+                               -=======*######*=
+                             -=========*#########+-
+                          -============*###########*=
+                        -==============*##############+-
+                     -=================*################*=
+                      :================*###################+-
+                         -=============*##################%@*
+                           -===========*###############%@@@@*
+                              -========*#############%@@@@@@*
+                                -======*##########%@@@@@@@@@*
+        -                          -===*########%@@@@@@@@@@@*
+       :++=:                         -=*######%@@@@@@@@@@@@@*
+       :+++++-                         -*#*#@@@@@@@@@@@@@@@@*
+       :+++++++=-                       -#@@@@@@@@@@@@@@@@@@*
+       :++++++++++=                   +%@@@@@@@@@@@@@@@@@@@@*
+       :++++++++*#*                -#@@@@@@@@@@@@@@@@@@@@@@@*
+       :+++++**###*              +%@@@@@@@@@@@@@@@@@@@@@@@@@*
+       :+++*######*           -#@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+       :**########*         +@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+     :+*##########*      -#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+   -*#############*    +%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+  =**#############* -#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+  =++**###########%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*
+  =+++++**#####%@@@@@@@@@@@@@@@@@@@@@@@@@#*@@@@@@@@@@@@@@@@@*
+  =++++++++*#%@@@@@@@@@@@@@@@@@@@@@@@@@+  =@@@@@@@@@@@@@@@@@*
+  =+++++++++%@@@@@@@@@@@@@@@@@@@@@@@#-    =@@@@@@@@@@@@@@@@@*
+  =+++++++++%@@@@@@@@@@@@@@@@@@@@%+       =@@@@@@@@@@@@@@@%=
+  =+++++++++%@@@@@@@@@@@@@@@@@@#-         =@@@@@@@@@@@@@+
+  =+++++++++%@@@@@@@@@@@@@@@%+            =@@@@@@@@@@#=
+  =+++++++++%@@@@@@@@@@@@@*-              =@@@@@@@@+
+  =+++++++++%@@@@@@@@@@%+                 =@@@@@#-
+   =++++++++%@@@@@@@@*-                   =@@@+
+     -=+++++%@@@@@%=                      -#-
+        =+++%@@@*:
+          -=%%=</span></span><span class="cap">young guns studio<small>hosting partner ↗</small></span></a></li>
+          <li><a href="https://lantern.ventures" target="_blank" rel="noopener"><span class="mark" style="--c:46" aria-hidden="true"><span>                        :;
+                        #@
+                 ;+;;   @#
+                 #@@@@@@@@@@@@#S:
+                  :;+**?%SS#@@@@*
+           #@;  *+;
+        *#@@; +@@@@@  S@@@@S  ?%?+
+       @@@@  *@@@@@S ;@@@@@@* S@@@#  #?
+     *@@@@* +@@@@@@+ S@@@@@@S *@@@@S  @#
+            %S#####  #@@@@@@#  @@@@@? ;@@;
+   *%??*;               :;+++  %#@@@@  #@@;
+  ;@@@@@? ;@@@@@@@; ;?+;:                ;+
+  @@@@@@: #@@@@@@@; @@@@@@@@@  S###SS?  :;
+ +@@@@@@ ;@@@@@@@@  @@@@@@@@@  S@@@@@@; %@@@;
+ #@@@@@? *@@@@@@@#  @@@@@@@@@  S@@@@@@% ?@@@S
+   ;+*?  *S##@@@@% ;@@@@@@@@@  #@@@@@@# *@@@@
+ **;                 ;+?%S#@#  #@@@@@@# +@@@@;
+:@@@@@@  #@@##S%?   ;:             :;+;  %SS#;
+ @@@@@@  #@@@@@@@; S@@@@@@@@S  SS?*+
+ S@@@@@  #@@@@@@@; #@@@@@@@@S *@@@@@@@+ %@@@#
+ ;@@@@@; S@@@@@@@: @@@@@@@@@? %@@@@@@@  #@@@S
+  *?%S#+ *@@@@@@@  @@@@@@@@@; #@@@@@@S ;@@@@;
+                ;  ?#@@@@@@#  @@@@@@@+ S@@@#
+   *@@@#  *??*+;               ;++*?+  #@@#
+    *@@@% ;@@@@@@: #@@@@@@S   ;
+     +@@@; S@@@@@; #@@@@@@#  @@@@@@; *@#S
+       #@S  #@@@@+ %@@@@@@+ ?@@@@@; +@@S
+        ;%*  #@@@? *@@@@@# :@@@@#: +@#;
+                     +*?%  ?###S  ?#;
+              S#S%?*;
+             ;@@@@@@@@@@@@@@#
+                     :;+?%S##
+                   ;;
+                  +@@@
+                  ?@@#
+                  %@@@
+                  %@@@
+                  %@@@;
+                  #@@@;
+                  *@@@;</span></span><span class="cap">lantern 00<small>venture studio ↗</small></span></a></li>
+          <li><a href="https://www.playbythesandbox.ca/" target="_blank" rel="noopener"><span class="mark" data-art="sandbox" style="--c:63" aria-hidden="true"><span>
+                                                  :
+                              -+++-              ##
+                       =++-  *+=*+*             +#
+                     +#+==*====@@@-             -*#@#  +%@@
+                    :#=%@@+   @@@@: =*#-     -*@@@* @%@@=:@-
+                      %@@@*   *@@##@@@@@   #@%#+=#-+#+-   #@=
+                      *@@@- =**%@@@@@@@@  =*+:  ####%==##  *@
+              ===:     =*+#@@%@@@@@=@%@#  =++*++%#=+%#=**  =@+=
+             :%%##%*- +@@#=  -***=:=*#@=         :+*-  %**+ +@#
+              :##--+++@@#      -+#@#*+@= =+*-  -+#*+*###=*# @#
+              :-*#==##+@%   #*#@@@@@@+@# - -#*##*+=-+#=  #%--%@
+           **%%%%%%%+ =@@- +@@@@@%@@@%@% ++  :  - -*#++**%*#@@+
+           =%%#+*##=*@=@@%@@*-@@** : -+-  +#-=**-+#*+*#%@@@+-
+         -=#%%*+%%@#=  =@@#%@@%- -#= =-    -+=   --=***%-#@=
+       =#%#+-+%@%*:     #@==#%@@=#=#-## =+ +*++#=:+#*#%%%@*:
+      :**#%#%@@+        #@=  -+#@@=##=#=##   =%%===#%*@@*
+          =@@*          #@*     :*@@@-=#**= =*=*@@@@@@@@+
+        -*@@*           #@%       :+@@@@=+*  =###%%#%#-
+       +%@%-     =-    -%%@#%%@%@%@@@@@@@@@+-  --:-*+
+     -#@@+      +#:     -#@=++**##**#**#%@@@@+
+    +#@@- ++   =#=     :@@-         :----=+#+
+   +#@%   =##+ #+     -#@*     :
+  +%@%:-#*++####-    -#@%:-++##*=
+ -#@%  :++*#%%%#    -#@@%#*==-
+ -%@-       -=+=    #@@-
+ :#@@=              +@%*:
+  =#*@#            *@*-##+
+   *#-@#          *@#   -*#=
+   %@#%@+        %@#       -
+   =%@@@@%+-    %@#:
+      =*%@@@@*=@@%-
+        #%*+%@@@%*-
+       +#*#   -#++#*-
+      +#+ #=   #+  +#*-
+     +#*  **   **    -**
+    +##   =#
+    =#     =</span></span><span class="cap">play by the sandbox<small>media partner ↗</small></span></a></li>
         </ul>
         <h3>get closer</h3>
         <ul class="rows">
@@ -220,21 +361,28 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
   var field = document.getElementById('field'), src = document.getElementById('lantern-art');
   if (!field || !src || !Math.imul) return;
   var IN = ' .,:;+*?%S#@', OUT = ' .:-=+*#%@';
-  var art = src.textContent.replace(/\s+$/, '').split('\n');
-  var AR = art.length, AC = 0, r, c;
-  for (r = 0; r < AR; r++) AC = Math.max(AC, art[r].length);
-  var LR = Math.ceil(AR / 2), LC = Math.ceil(AC / 2), small = [];     // the lantern at half size
-  for (r = 0; r < LR; r++) {
-    small.push([]);
-    for (c = 0; c < LC; c++) {
-      var sum = 0;
-      for (var dr = 0; dr < 2; dr++) for (var dc = 0; dc < 2; dc++) {
-        var row = art[2 * r + dr] || '';
-        sum += Math.max(0, IN.indexOf(row.charAt(2 * c + dc) || ' '));
+  // Each shape at half size: the lantern from its own drawing, the two partner marks from the ones in the page.
+  function half(text, ramp) {
+    var art = text.replace(/\s+$/, '').split('\n'), rows = art.length, cols = 0, r, c, out = [];
+    for (r = 0; r < rows; r++) cols = Math.max(cols, art[r].length);
+    var hr = Math.ceil(rows / 2), hc = Math.ceil(cols / 2);
+    for (r = 0; r < hr; r++) {
+      out.push([]);
+      for (c = 0; c < hc; c++) {
+        var sum = 0;
+        for (var dr = 0; dr < 2; dr++) for (var dc = 0; dc < 2; dc++) {
+          var row = art[2 * r + dr] || '';
+          sum += Math.max(0, ramp.indexOf(row.charAt(2 * c + dc) || ' '));
+        }
+        out[r].push(sum / 4 / (ramp.length - 1));
       }
-      small[r].push(sum / 4 / 11);
     }
+    return { cells: out, rows: hr, cols: hc };
   }
+  var lantern = half(src.textContent, IN), LR = lantern.rows, r, c;
+  var SHAPES = [lantern, lantern, lantern, lantern];                  // one band's four places, in order
+  var marks = document.querySelectorAll('.mark[data-art] span');
+  if (marks.length === 2) { SHAPES[1] = half(marks[0].textContent, OUT); SHAPES[3] = half(marks[1].textContent, OUT); }
   function hash(x, y, z) {
     var h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177) | 0;
     h = Math.imul(h ^ (h >>> 13), 1274126177);
@@ -253,12 +401,13 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
     }
     var n = 4, slot = PERIOD / n;
     for (i = 0; i < n; i++) {
-      var x0 = Math.floor(i * slot + hash(i, 1, seed) * (slot - LC - 8)) + 4;
+      var shape = SHAPES[(i + seed) % SHAPES.length], small = shape.cells, SR = shape.rows, SC = shape.cols;
+      var x0 = Math.floor(i * slot + hash(i, 1, seed) * Math.max(0, slot - SC - 8)) + 4;
       var y0 = 2 + Math.floor(hash(i, 2, seed) * 4);
-      var swing = (hash(i, 3, seed) * 2 - 1) * 5;                     // each one caught at a different point of its swing
-      for (r = 0; r < LR; r++) {
-        var lean = Math.round(swing * Math.pow(r / (LR - 1), 1.3));
-        for (c = 0; c < LC; c++) {
+      var swing = shape === lantern ? (hash(i, 3, seed) * 2 - 1) * 5 : 0;   // each lantern caught at a different point of its swing
+      for (r = 0; r < SR; r++) {
+        var lean = Math.round(swing * Math.pow(r / (SR - 1), 1.3));
+        for (c = 0; c < SC; c++) {
           var v = small[r][c];
           if (v < 0.08) continue;
           x = ((x0 + c + lean) % PERIOD + PERIOD) % PERIOD;
