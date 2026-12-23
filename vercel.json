@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "house.lantern.ventures" }],
+      "destination": "/house",
+      "permanent": false
+    }
+  ]
+}
