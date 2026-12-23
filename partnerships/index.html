@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partnerships · Lantern 00</title>
+<meta name="description" content="Work with Lantern 00, a global venture studio currently headquartered in Vancouver.">
+<meta property="og:title" content="Partnerships · Lantern 00">
+<meta property="og:description" content="Work with Lantern 00, a global venture studio currently headquartered in Vancouver.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lantern.ventures/partnerships">
+<meta property="og:site_name" content="Lantern 00">
+<meta property="og:image" content="https://lantern.ventures/assets/angel-hero.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="An angel carrying a glowing red lantern over a night landscape">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Partnerships · Lantern 00">
+<meta name="twitter:description" content="Work with Lantern 00, a global venture studio currently headquartered in Vancouver.">
+<meta name="twitter:image" content="https://lantern.ventures/assets/angel-hero.jpg">
+<link rel="canonical" href="https://lantern.ventures/partnerships">
+<!-- Dark mark on light tabs; light mark on dark tabs. ICO + PNG fallbacks for older clients. -->
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon-dark.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon/favicon-light.svg" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#fafafa">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap">
+<style>
+:root {
+  /* A subpage of lantern.ventures: the same sheet, ink and grey as the homepage, a 520px column,
+     and no lantern. It starts at the top: the way back, the page's name, then the words. */
+  --paper: #fafafa;
+  --ink: #0a0a0a;
+  --grey: #6b6b6b;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+html { height: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  min-height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14px/24px var(--sans);
+}
+::selection { background: var(--ink); color: var(--paper); }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s ease; }
+a[href]:hover { color: var(--grey); }
+a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+main, footer, .back { width: 100%; max-width: 568px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+main { flex: 1; padding-top: 56px; padding-bottom: 64px; }
+h1 { margin: 0 0 24px; font: inherit; }
+.back { padding-top: 28px; font-size: 12px; line-height: 20px; color: var(--grey); }
+.back a:hover { color: var(--ink); }
+
+.copy { display: flex; flex-direction: column; gap: 24px; }
+.copy p { margin: 0; text-wrap: balance; }
+
+/* Current partnerships: under each project, a short index, each name joined to its role by a run of dots. */
+.partners { margin-top: 16px; }
+.partners h2 { margin: 0 0 8px; font: inherit; }
+.partners .group { margin-left: 2px; padding: 2px 0 2px 16px; border-left: 1px solid var(--ink); }   /* the rule down the side hangs each project off the heading */
+.partners h3 { margin: 0 0 4px; font-size: 12px; font-weight: 400; line-height: 20px; color: var(--grey); }
+.partners ul { margin: 0; padding: 0; list-style: none; }
+.partners li a { display: flex; align-items: baseline; gap: 8px; text-decoration: none; }
+.partners .who { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.partners .dots { flex: 1; min-width: 12px; overflow: hidden; white-space: nowrap; }
+.partners .dots::before { content: "................................................................................................................"; }
+.partners .dots, .partners .where { font: 400 12px/24px var(--mono); color: var(--grey); white-space: nowrap; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-bottom: 28px; font-size: 12px; line-height: 20px; color: var(--grey); }
+footer p { margin: 0; }
+footer a + a { margin-left: 16px; }
+
+/* The page arrives in order. Without script, or with reduced motion, it is simply there. */
+.js h1, .js .copy p, .js .copy .partners, .js .back, .js footer { animation: arrive .7s cubic-bezier(.2, .7, .2, 1) both; }
+.js .copy p:nth-child(1) { animation-delay: .08s; }
+.js .copy p:nth-child(2) { animation-delay: .16s; }
+.js .copy p:nth-child(3) { animation-delay: .24s; }
+.js .copy .partners { animation-delay: .32s; }
+.js footer { animation-delay: .4s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(4px); } }
+
+/* The application window: a native dialog wearing a frame of + - | characters.
+   The frame is real text; the dashes and bars are long runs clipped to the window's size. */
+.win { width: min(600px, calc(100% - 24px)); max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); overflow: visible; }
+.win::backdrop { background-color: rgba(250, 250, 250, .92); background-image: radial-gradient(rgba(10, 10, 10, .22) .7px, rgba(10, 10, 10, 0) .9px); background-size: 7px 10px; }
+.win[open] { animation: win-in .18s ease-out; }
+.win[open]::backdrop { animation: fade-in .18s ease-out; }
+@keyframes win-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+.frame { display: grid; grid-template-columns: 1ch minmax(0, 1fr) 1ch; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); font: 400 13px/16px var(--mono); }
+.bar, .foot { grid-column: 1 / -1; display: flex; white-space: pre; }
+.bar h2 { margin: 0; font: inherit; }
+.rule { flex: 1; min-width: 0; overflow: hidden; }
+.rule::before { content: "----------------------------------------------------------------------------------------------------------------------------------------------------------------"; }
+.side { position: relative; overflow: hidden; white-space: pre; }
+.side::before { content: "|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A|\A"; position: absolute; top: 0; left: 0; }   /* out of flow, so the bars never set the window's height */
+
+.pane { overflow: auto; overscroll-behavior: contain; padding: 18px 22px 22px; font: 400 14px/24px var(--sans); }
+.pane .lede { margin: 0 0 20px; color: var(--grey); }
+.pane form { display: grid; gap: 18px; }
+.pane .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.pane .field { display: grid; gap: 2px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pane .field > span, .pane legend { padding: 0; font-size: 12px; line-height: 20px; color: var(--grey); }
+.pane input[type="text"], .pane input[type="email"], .pane textarea {
+  width: 100%; box-sizing: border-box; padding: 3px 0 4px; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0;
+  background: none; color: inherit; font: inherit; outline: 0; resize: vertical;
+}
+.pane input[type="text"]:focus, .pane input[type="email"]:focus, .pane textarea:focus { box-shadow: 0 1px 0 var(--ink); }
+.pane ::placeholder { color: var(--grey); opacity: .75; }
+.pane .opts { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.pane .opt, .pane .file { cursor: pointer; }
+.pane .opt input, .pane .file input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.pane .opt span::before { content: "( ) "; font: 400 13px/24px var(--mono); white-space: pre; }
+.pane .opt input:checked + span::before { content: "(x) "; }
+.pane .opt input:focus-visible + span, .pane .file input:focus-visible + span { outline: 1px solid var(--ink); outline-offset: 3px; }
+.pane .attach { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.key, .pane .file span { padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: 400 13px/24px var(--mono); white-space: pre; cursor: pointer; }
+.bar .key { line-height: 16px; }
+.key:hover, .pane .file:hover span { background: var(--ink); color: var(--paper); }
+.key:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.pane .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; }
+.pane .note { margin: 0; font-size: 12px; line-height: 20px; color: var(--grey); }
+.pane .trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 480px) { .pane { padding: 14px 14px 18px; } .pane .two { grid-template-columns: 1fr; } }
+@media (pointer: coarse) { .pane input[type="text"], .pane input[type="email"], .pane textarea { font-size: 16px; } }   /* keeps iOS from zooming in on focus */
+</style>
+</head>
+<body>
+
+<!-- This is a page inside lantern.ventures: the way back to the homepage sits at the top. -->
+<nav class="back" aria-label="Site"><a href="/">← back</a></nav>
+
+<main>
+  <h1>partnerships</h1>
+
+  <div class="copy">
+    <p><a href="/">lantern 00</a> is open to partnerships!</p>
+    <p>if you're a company, school, community, or sponsor &amp; want to work with lantern or any of our projects, we'd like to hear from you.</p>
+    <p>tell us what you have in mind <a href="#partner" id="partner-open" aria-label="Send us a partnership inquiry">here</a>.</p>
+    <section class="partners" aria-labelledby="partners-title">
+      <h2 id="partners-title">current partnerships</h2>
+      <div class="group">
+      <h3>project partners for <a href="https://house.lantern.ventures" target="_blank" rel="noopener">lantern house vancouver</a></h3>
+      <ul>
+        <li><a href="https://www.ygstudio.ca/build-club" target="_blank" rel="noopener"><span class="who">young guns studio</span><span class="dots" aria-hidden="true"></span><span class="where">hosting partner ↗</span></a></li>
+        <li><a href="https://www.playbythesandbox.ca/" target="_blank" rel="noopener"><span class="who">play by the sandbox</span><span class="dots" aria-hidden="true"></span><span class="where">media partner ↗</span></a></li>
+      </ul>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>nothing on this site is investment advice or an offer of securities.</p>
+</footer>
+
+<!-- The partnership inquiry: the same window as the homepage's application, posted to /api/partner. -->
+<dialog class="win" id="partner" aria-labelledby="partner-title">
+  <div class="frame">
+    <div class="bar"><span aria-hidden="true">+-- </span><h2 id="partner-title">partner</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true"> </span><button class="key" type="button" id="partner-close" aria-label="Close the partnership form">[x]</button><span aria-hidden="true"> -+</span></div>
+    <div class="side" aria-hidden="true"></div>
+    <div class="pane">
+      <p class="lede">tell us who you are &amp; what you have in mind! we read all messages from this form.</p>
+      <form id="partner-form" novalidate>
+        <div class="two">
+          <label class="field"><span>name</span><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"></label>
+          <label class="field"><span>email</span><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <div class="two">
+          <label class="field"><span>organization</span><input id="f-org" name="org" type="text" autocomplete="organization" required maxlength="120"></label>
+          <label class="field"><span>website or linkedin (optional)</span><input id="f-link" name="link" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://…" maxlength="200"></label>
+        </div>
+        <label class="field"><span>what do you have in mind?</span><textarea id="f-message" name="message" rows="5" required maxlength="1200" placeholder="a few sentences is plenty."></textarea></label>
+        <input class="trap" id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="actions">
+          <button class="key" type="submit">[ send ]</button>
+          <p class="note" id="partner-status" role="status"></p>
+        </div>
+      </form>
+    </div>
+    <div class="side" aria-hidden="true"></div>
+    <div class="foot" aria-hidden="true"><span>+</span><span class="rule"></span><span>+</span></div>
+  </div>
+</dialog>
+
+<script>
+/* The partnership window.
+   "here" opens the inquiry form in a native modal dialog (focus stays inside, Esc closes it).
+   lantern.ventures/partnerships#partner opens it directly, so the form can be linked to.
+   The form is posted as JSON to /api/partner (the Vercel function in api/partner.js). */
+(function () {
+  'use strict';
+  var dlg = document.getElementById('partner');
+  var opener = document.getElementById('partner-open');
+  var form = document.getElementById('partner-form');
+  if (!dlg || !opener || !form) return;
+  var note = document.getElementById('partner-status');
+  var nameField = document.getElementById('f-name');
+
+  var ENDPOINT = '/api/partner';
+  // a copy opened from disk, or a preview that says so, has no /api/partner behind it
+  var OFFLINE = location.protocol === 'file:' || window.LANTERN_PREVIEW === true;
+
+  function setHash(hash) {
+    try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (e) { /* a sandboxed frame may refuse; the window still works */ }
+  }
+
+  function open() {
+    if (dlg.open) return;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    setHash('#partner');
+    // put the cursor in the first field, except on touch screens, where that would throw the keyboard up at once
+    if (nameField && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)) nameField.focus();
+  }
+  function close() {
+    if (!dlg.open) return;
+    if (dlg.close) dlg.close(); else { dlg.removeAttribute('open'); closed(); }
+  }
+  function closed() { setHash(''); opener.focus(); }
+
+  opener.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  document.getElementById('partner-close').addEventListener('click', close);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });   // a click on the backdrop
+  dlg.addEventListener('close', closed);
+  window.addEventListener('hashchange', function () { if (location.hash === '#partner') open(); });
+  if (location.hash === '#partner') open();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      var bad = form.querySelector(':invalid');
+      note.textContent = bad && bad.type === 'email' ? 'enter a valid email address.' : 'fill in the required fields.';
+      if (bad) bad.focus();
+      return;
+    }
+    if (OFFLINE) { note.textContent = 'this copy isn\'t on lantern.ventures, so nothing was sent.'; return; }
+
+    var send = form.querySelector('[type="submit"]'), data = {};
+    new FormData(form).forEach(function (value, key) { data[key] = value; });
+    send.disabled = true; note.textContent = 'sending…';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(function (res) {
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      note.textContent = 'message received. we\'ll be in touch.';
+    }).catch(function () {
+      note.textContent = 'couldn\'t send your message. try again in a moment.';
+    }).then(function () { send.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
