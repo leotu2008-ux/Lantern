@@ -1,16 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
-    {
-      "src": "/",
-      "has": [{ "type": "host", "value": "house.lantern.ventures" }],
-      "dest": "/house/index.html"
-    },
-    {
-      "src": "/house/?",
-      "has": [{ "type": "host", "value": "house.lantern.ventures" }],
-      "status": 308,
-      "headers": { "Location": "/" }
-    }
+    { "src": "/house/.*\\.pdf", "headers": { "X-Robots-Tag": "noindex" }, "continue": true },
+    { "src": "/sponsors/?", "headers": { "X-Robots-Tag": "noindex" }, "dest": "/house/lantern-house-sponsorship.pdf" },
+    { "src": "/food/?", "headers": { "X-Robots-Tag": "noindex" }, "dest": "/house/lantern-house-food-partners.pdf" },
+    { "src": "/", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "dest": "/house/index.html" },
+    { "src": "/house/?", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "status": 308, "headers": { "Location": "/" } }
   ]
 }
