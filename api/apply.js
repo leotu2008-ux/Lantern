@@ -14,7 +14,7 @@
 
 const crypto = require("crypto");
 
-const LIMITS = { name: 100, email: 200, where: 120, linkedin: 200, role: 20, pitch: 800, why: 800 };
+const LIMITS = { name: 100, email: 200, where: 120, linkedin: 200, role: 20, pitch: 2000, why: 2000 };
 const MAX_RESUME = 3 * 1024 * 1024; // bytes, after decoding
 const ROLES = { Founder: "Founder", Team: "Join the team", Other: "Other" };
 
@@ -104,6 +104,23 @@ async function notifyTeam(a, hasResume) {
   }
 }
 
+// The written answers are always in the row's page. They also go in the "Response" and "Why Lantern" text columns,
+// so they show in the table. Lantern 360 refuses a row that names a column it doesn't have (and writes nothing), so
+// a missing or renamed column must never lose an application: drop the optional columns and save it anyway.
+async function saveApplication(row, a) {
+  const database = process.env.TALENT_DATABASE || "Talent Network";
+  const response = { Response: a.pitch };
+  const attempts = [...(a.why ? [{ ...response, "Why Lantern": a.why }] : []), response, {}];
+  for (const [i, extra] of attempts.entries()) {
+    try {
+      return await folioCall("create_rows", { database, rows: [{ ...row, values: { ...row.values, ...extra } }] });
+    } catch (err) {
+      if (i === attempts.length - 1 || !String(err.message).startsWith("folio tool")) throw err;
+      console.warn("apply: saving without", Object.keys(extra).join(", "), "-", err.message);
+    }
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -147,24 +164,22 @@ module.exports = async (req, res) => {
   try {
     const resumeUrl = pdf ? await uploadResume(pdf, `${slug}-resume.pdf`) : null;
     const today = new Date().toISOString().slice(0, 10);
-    await folioCall("create_rows", {
-      database: process.env.TALENT_DATABASE || "Talent Network",
-      rows: [{
-        title: a.name,
-        external_id: `talent:${id}`,
-        values: {
-          Email: a.email,
-          "School or city": a.where,
-          LinkedIn: a.linkedin,
-          Role: ROLES[a.role],
-          ...(resumeUrl ? { Resume: resumeUrl } : {}),
-          Status: "New",
-          Applied: today,
-        },
-        content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n` +
-          (a.why ? `\n## Why they're applying\n\n${a.why.replace(/[<>]/g, "")}\n` : ""),
-      }],
-    });
+    await saveApplication({
+      title: a.name,
+      external_id: `talent:${id}`,
+      if_exists: "skip",
+      values: {
+        Email: a.email,
+        "School or city": a.where,
+        LinkedIn: a.linkedin,
+        Role: ROLES[a.role],
+        ...(resumeUrl ? { Resume: resumeUrl } : {}),
+        Status: "New",
+        Applied: today,
+      },
+      content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n` +
+        (a.why ? `\n## Why they're applying\n\n${a.why.replace(/[<>]/g, "")}\n` : ""),
+    }, a);
     await notifyTeam(a, !!resumeUrl);
     return res.status(200).json({ ok: true });
   } catch (err) {
