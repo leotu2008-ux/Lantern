@@ -14,7 +14,7 @@
 
 const crypto = require("crypto");
 
-const LIMITS = { name: 100, email: 200, where: 120, linkedin: 200, role: 20, pitch: 800 };
+const LIMITS = { name: 100, email: 200, where: 120, linkedin: 200, role: 20, pitch: 800, why: 800 };
 const MAX_RESUME = 3 * 1024 * 1024; // bytes, after decoding
 const ROLES = { Founder: "Founder", Team: "Join the team", Other: "Other" };
 
@@ -161,7 +161,8 @@ module.exports = async (req, res) => {
           Status: "New",
           Applied: today,
         },
-        content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n`,
+        content_md: `## What they're building / want to do\n\n${a.pitch.replace(/[<>]/g, "")}\n` +
+          (a.why ? `\n## Why they're applying\n\n${a.why.replace(/[<>]/g, "")}\n` : ""),
       }],
     });
     await notifyTeam(a, !!resumeUrl);
