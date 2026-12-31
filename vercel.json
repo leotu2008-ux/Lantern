@@ -5,6 +5,9 @@
     { "src": "/sponsors/?", "headers": { "X-Robots-Tag": "noindex" }, "dest": "/house/lantern-house-sponsorship.pdf" },
     { "src": "/food/?", "headers": { "X-Robots-Tag": "noindex" }, "dest": "/house/lantern-house-food-partners.pdf" },
     { "src": "/", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "dest": "/house/index.html" },
+    { "src": "/schedule/?", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "dest": "/house/schedule/index.html" },
+    { "src": "/house/schedule/?", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "status": 308, "headers": { "Location": "/schedule" } },
+    { "src": "/schedule/?", "status": 308, "headers": { "Location": "/house/schedule/" } },
     { "src": "/house/?", "has": [{ "type": "host", "value": "house.lantern.ventures" }], "status": 308, "headers": { "Location": "/" } }
   ]
 }
