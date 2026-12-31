@@ -28,8 +28,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Poppins:wght@400;800&display=swap">
 <style>
 :root {
-  /* A subpage of the Lantern House page: the same cream sheet, red poster type and windows framed in
-     + - | characters, without the drifting field, so four days of half-hours stay easy to read.
+  /* A subpage of the Lantern House page: the same cream sheet, red poster type, field of drifting ASCII
+     lanterns and windows framed in + - | characters.
      It starts at the top: the way back, the page's name, then one window a day. */
   --paper: #f1efe9;
   --ink: #0a0a0a;
@@ -51,6 +51,14 @@ a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; 
 a[href]:hover { color: var(--red); }
 a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
+/* The field: the same rows of small ASCII lanterns as the house page, built by the same script. */
+.field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: var(--red); opacity: .3; -webkit-user-select: none; user-select: none; }
+.field pre { margin: 0; width: max-content; font: 400 12px/12px var(--mono); letter-spacing: 0; white-space: pre; will-change: transform; animation: drift 90s linear infinite; }
+.field pre:nth-child(even) { animation-direction: reverse; }
+@keyframes drift { to { transform: translateX(-25%); } }
+
+.hero, main, footer { position: relative; z-index: 1; }
+
 /* The top: the poster's red capitals, at a subpage's size. */
 .hero { box-sizing: border-box; padding: var(--edge) var(--edge) 0; color: var(--red); }
 .meta { display: flex; justify-content: space-between; gap: 16px; margin: 0; }
@@ -65,7 +73,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 /* Below it: the same windows as the house page. */
 main { width: 100%; max-width: 688px; margin: 0 auto; padding: 56px 24px 24px; box-sizing: border-box; display: grid; gap: 56px; }
-.win { background: var(--paper); scroll-margin-top: 20px; }
+.win { background: var(--paper); box-shadow: 0 0 0 14px var(--paper); scroll-margin-top: 34px; }   /* a margin of clear paper, so the field stops short of the frame */
 .frame { display: grid; grid-template-columns: 1ch minmax(0, 1fr) 1ch; grid-template-rows: auto minmax(0, 1fr) auto; font: 400 13px/16px var(--mono); }
 .bar, .foot { grid-column: 1 / -1; display: flex; white-space: pre; }
 .bar h2 { margin: 0; font: inherit; text-transform: lowercase; }
@@ -118,10 +126,12 @@ main { width: 100%; max-width: 688px; margin: 0 auto; padding: 56px 24px 24px; b
 }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; width: 100%; max-width: 688px; margin: 0 auto; padding: 24px 24px 32px; box-sizing: border-box; font-size: 12px; line-height: 20px; color: var(--grey); }
-footer p { margin: 0; padding: 2px 8px; }
+footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
 </style>
 </head>
 <body>
+
+<div class="field" id="field" aria-hidden="true"></div>
 
 <header class="hero">
   <div class="meta"><p>January 2 – 5 2027</p><p>Vancouver BC</p></div>
@@ -137,6 +147,7 @@ footer p { margin: 0; padding: 2px 8px; }
       <div class="pane">
         <p class="facts"><span>02–05 JAN 2027</span><span>FIRST DRAFT · 30 DEC 2026</span></p>
         <p>the general schedule for lantern house, half an hour at a time. it's a first draft: anything here can still move.</p>
+        <p>coming to the house is by approval. it isn't an open door.</p>
         <ul class="rows">
           <li><a href="#sat"><span class="who">sat 2 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the builders ↓</span></a></li>
           <li><a href="#sun"><span class="who">sun 3 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the existing world ↓</span></a></li>
@@ -349,5 +360,123 @@ footer p { margin: 0; padding: 2px 8px; }
   <p>a lantern 00 project. first draft, 30 dec 2026.</p>
 </footer>
 
+<!-- The lantern from lantern.ventures, at rest. The script shrinks it and hangs copies of it across the field. -->
+<script type="text/plain" id="lantern-art">                        :;
+                        #@
+                 ;+;;   @#
+                 #@@@@@@@@@@@@#S:
+                  :;+**?%SS#@@@@*
+           #@;  *+;
+        *#@@; +@@@@@  S@@@@S  ?%?+
+       @@@@  *@@@@@S ;@@@@@@* S@@@#  #?
+     *@@@@* +@@@@@@+ S@@@@@@S *@@@@S  @#
+            %S#####  #@@@@@@#  @@@@@? ;@@;
+   *%??*;               :;+++  %#@@@@  #@@;
+  ;@@@@@? ;@@@@@@@; ;?+;:                ;+
+  @@@@@@: #@@@@@@@; @@@@@@@@@  S###SS?  :;
+ +@@@@@@ ;@@@@@@@@  @@@@@@@@@  S@@@@@@; %@@@;
+ #@@@@@? *@@@@@@@#  @@@@@@@@@  S@@@@@@% ?@@@S
+   ;+*?  *S##@@@@% ;@@@@@@@@@  #@@@@@@# *@@@@
+ **;                 ;+?%S#@#  #@@@@@@# +@@@@;
+:@@@@@@  #@@##S%?   ;:             :;+;  %SS#;
+ @@@@@@  #@@@@@@@; S@@@@@@@@S  SS?*+
+ S@@@@@  #@@@@@@@; #@@@@@@@@S *@@@@@@@+ %@@@#
+ ;@@@@@; S@@@@@@@: @@@@@@@@@? %@@@@@@@  #@@@S
+  *?%S#+ *@@@@@@@  @@@@@@@@@; #@@@@@@S ;@@@@;
+                ;  ?#@@@@@@#  @@@@@@@+ S@@@#
+   *@@@#  *??*+;               ;++*?+  #@@#
+    *@@@% ;@@@@@@: #@@@@@@S   ;
+     +@@@; S@@@@@; #@@@@@@#  @@@@@@; *@#S
+       #@S  #@@@@+ %@@@@@@+ ?@@@@@; +@@S
+        ;%*  #@@@? *@@@@@# :@@@@#: +@#;
+                     +*?%  ?###S  ?#;
+              S#S%?*;
+             ;@@@@@@@@@@@@@@#
+                     :;+?%S##
+                   ;;
+                  +@@@
+                  ?@@#
+                  %@@@
+                  %@@@
+                  %@@@;
+                  #@@@;
+                  *@@@;</script>
+<script>
+/* The field of lanterns.
+   Each band is one row of small lanterns on dotted paper, written as text. A band holds one period of
+   the pattern four times over and slides by exactly one period, so the loop has no seam. */
+(function () {
+  'use strict';
+  var field = document.getElementById('field'), src = document.getElementById('lantern-art');
+  if (!field || !src || !Math.imul) return;
+  var IN = ' .,:;+*?%S#@', OUT = ' .:-=+*#%@';
+  // Each shape at half size: the lantern from its own drawing, the two partner marks from the ones in the page.
+  function half(text, ramp) {
+    var art = text.replace(/\s+$/, '').split('\n'), rows = art.length, cols = 0, r, c, out = [];
+    for (r = 0; r < rows; r++) cols = Math.max(cols, art[r].length);
+    var hr = Math.ceil(rows / 2), hc = Math.ceil(cols / 2);
+    for (r = 0; r < hr; r++) {
+      out.push([]);
+      for (c = 0; c < hc; c++) {
+        var sum = 0;
+        for (var dr = 0; dr < 2; dr++) for (var dc = 0; dc < 2; dc++) {
+          var row = art[2 * r + dr] || '';
+          sum += Math.max(0, ramp.indexOf(row.charAt(2 * c + dc) || ' '));
+        }
+        out[r].push(sum / 4 / (ramp.length - 1));
+      }
+    }
+    return { cells: out, rows: hr, cols: hc };
+  }
+  var lantern = half(src.textContent, IN), LR = lantern.rows, r, c;
+  var SHAPES = [lantern, lantern, lantern, lantern];                  // one band's four places, in order
+  var marks = document.querySelectorAll('.mark[data-art] span');
+  if (marks.length === 2) { SHAPES[1] = half(marks[0].textContent, OUT); SHAPES[3] = half(marks[1].textContent, OUT); }
+  function hash(x, y, z) {
+    var h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1274126177) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  var PERIOD = 168, ROWS = LR + 7;
+  function band(seed) {
+    var grid = [], i, x;
+    for (r = 0; r < ROWS; r++) {
+      grid.push([]);
+      for (c = 0; c < PERIOD; c++) {
+        // the paper: broken lines of dots on every other row
+        var dotted = (r % 2 === 0) && hash(Math.floor(c / 9), r, seed) < 0.46 && hash(c, r, seed + 5) < 0.93;
+        grid[r].push(dotted ? '.' : ' ');
+      }
+    }
+    var n = 4, slot = PERIOD / n;
+    for (i = 0; i < n; i++) {
+      var shape = SHAPES[(i + seed) % SHAPES.length], small = shape.cells, SR = shape.rows, SC = shape.cols;
+      var x0 = Math.floor(i * slot + hash(i, 1, seed) * Math.max(0, slot - SC - 8)) + 4;
+      var y0 = 2 + Math.floor(hash(i, 2, seed) * 4);
+      var swing = shape === lantern ? (hash(i, 3, seed) * 2 - 1) * 5 : 0;   // each lantern caught at a different point of its swing
+      for (r = 0; r < SR; r++) {
+        var lean = Math.round(swing * Math.pow(r / (SR - 1), 1.3));
+        for (c = 0; c < SC; c++) {
+          var v = small[r][c];
+          if (v < 0.08) continue;
+          x = ((x0 + c + lean) % PERIOD + PERIOD) % PERIOD;
+          if (y0 + r < ROWS) grid[y0 + r][x] = OUT.charAt(Math.max(1, Math.min(9, Math.round(v * 9))));
+        }
+      }
+    }
+    var text = '';
+    for (r = 0; r < ROWS; r++) { var line = grid[r].join(''); text += line + line + line + line + (r < ROWS - 1 ? '\n' : ''); }
+    return text;
+  }
+  var count = Math.ceil(Math.max(window.screen ? screen.height : 0, window.innerHeight, 900) / (ROWS * 12)) + 1;
+  for (var b = 0; b < count; b++) {
+    var pre = document.createElement('pre');
+    pre.textContent = band(b * 7 + 3);
+    pre.style.animationDuration = (80 + 45 * hash(b, 9, 1)) + 's';
+    pre.style.animationDelay = (-60 * hash(b, 4, 2)) + 's';
+    field.appendChild(pre);
+  }
+})();
+</script>
 </body>
 </html>
