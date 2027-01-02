@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>General schedule · Lantern House · 02–05 Jan 2027</title>
-<meta name="description" content="The general schedule for Lantern House: four days in Vancouver, 02–05 January 2027. A first draft.">
+<meta name="description" content="The general schedule for Lantern House: four days in Vancouver, 02–05 January 2027.">
 <meta property="og:title" content="Lantern House · General schedule">
-<meta property="og:description" content="The general schedule for Lantern House: four days in Vancouver, 02–05 January 2027. A first draft.">
+<meta property="og:description" content="The general schedule for Lantern House: four days in Vancouver, 02–05 January 2027.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://house.lantern.ventures/schedule">
 <meta property="og:site_name" content="Lantern House">
@@ -96,33 +96,33 @@ main { width: 100%; max-width: 688px; margin: 0 auto; padding: 56px 24px 24px; b
 .rows .dots::before { content: "................................................................................................................"; }
 .rows .dots, .rows .what { font: 400 12px/24px var(--mono); color: var(--grey); white-space: nowrap; }
 
-/* A day: its theme, then the sheet's half-hours. Time, what the house is doing, the theme it sits under, the food. */
+/* A day: its theme, then its program. Time, what the house is doing, who it is for. */
 .pane .theme { margin: 0 0 18px; font: 400 13px/20px var(--mono); }
 .sched { width: 100%; border-collapse: collapse; table-layout: fixed; font: 400 13px/20px var(--sans); }
 .sched th, .sched td { padding: 3px 14px 3px 0; text-align: left; vertical-align: top; font-weight: 400; overflow-wrap: break-word; }
 .sched th:last-child, .sched td:last-child { padding-right: 0; }
 .sched thead th { padding-bottom: 8px; border-bottom: 1px dashed var(--ink); font: 400 12px/20px var(--mono); color: var(--grey); text-transform: lowercase; }
-.sched thead th:nth-child(1) { width: 44px; }
-.sched thead th:nth-child(3), .sched thead th:nth-child(4) { width: 25%; }
+.sched thead th:nth-child(1) { width: 82px; }
+.sched thead th:nth-child(3) { width: 30%; }
 .sched tbody tr:first-child > * { padding-top: 10px; }
 .sched tbody th { font: 400 12px/20px var(--mono); color: var(--grey); white-space: nowrap; }
 .sched tbody .hr th { color: var(--ink); }
 .sched td[data-l] { font-size: 12px; }
-.go { font-family: var(--mono); color: var(--grey); }
+.sched .note { display: block; font-size: 12px; line-height: 18px; color: var(--grey); }
 
-/* On a phone the four columns fold into two: the time, then the entry with its theme and food under it. */
+/* On a phone the three columns fold into two: the time, then the entry with who it is for under it. */
 @media (max-width: 560px) {
   .pane { padding: 18px 12px 22px; }
   .sched, .sched tbody { display: block; }
   .sched thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .sched tbody { padding-top: 10px; border-top: 1px dashed var(--ink); }
-  .sched tbody tr { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; padding: 3px 0; }
+  .sched tbody tr { display: grid; grid-template-columns: 82px minmax(0, 1fr); column-gap: 12px; padding: 3px 0; }
   .sched tbody tr > * { padding: 0; }
   .sched tbody tr:first-child > * { padding-top: 0; }
-  .sched tbody th { grid-row: 1 / span 3; }
+  .sched tbody th { grid-row: 1 / span 2; }
   .sched td { grid-column: 2; }
   .sched td:empty { display: none; }
-  .sched td[data-l]::before { content: attr(data-l); display: inline-block; width: 6ch; font: 400 11px/20px var(--mono); color: var(--grey); }
+  .sched td[data-l]::before { content: attr(data-l); display: inline-block; width: 4ch; font: 400 11px/20px var(--mono); color: var(--grey); }
 }
 
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; width: 100%; max-width: 688px; margin: 0 auto; padding: 24px 24px 32px; box-sizing: border-box; font-size: 12px; line-height: 20px; color: var(--grey); }
@@ -145,16 +145,15 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="bar"><span aria-hidden="true">+-- </span><h2 id="w-days">the four days</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true">+</span></div>
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
-        <p class="facts"><span>02–05 JAN 2027</span><span>FIRST DRAFT · 30 DEC 2026</span></p>
-        <p>the general schedule for lantern house, half an hour at a time. it's a first draft: anything here can still move.</p>
-        <p>coming to the house is by approval. it isn't an open door.</p>
+        <p class="facts"><span>02–05 JAN 2027</span><span>UPDATED 2 JAN 2027</span></p>
+        <p>the general schedule for lantern house. doors are open to the general public on all four days, from the times below.</p>
+        <p>before doors open each day, the house is reserved for residents. filming will take place on all four days.</p>
         <ul class="rows">
           <li><a href="#sat"><span class="who">sat 2 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the builders ↓</span></a></li>
           <li><a href="#sun"><span class="who">sun 3 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the existing world ↓</span></a></li>
           <li><a href="#mon"><span class="who">mon 4 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the visionaries ↓</span></a></li>
-          <li><a href="#tue"><span class="who">tue 5 jan</span><span class="dots" aria-hidden="true"></span><span class="what">wrap-up ↓</span></a></li>
+          <li><a href="#tue"><span class="who">tue 5 jan</span><span class="dots" aria-hidden="true"></span><span class="what">the closing ↓</span></a></li>
         </ul>
-        <p class="small"><span class="go" aria-hidden="true">│</span> still going &nbsp;·&nbsp; (?) not confirmed &nbsp;·&nbsp; doors open: when guests can arrive</p>
       </div>
       <div class="side" aria-hidden="true"></div>
       <div class="foot" aria-hidden="true"><span>+</span><span class="rule"></span><span>+</span></div>
@@ -166,38 +165,19 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="bar"><span aria-hidden="true">+-- </span><h2 id="w-sat">Sat 2 Jan</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true">+</span></div>
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
-        <p class="theme">The builders: traditional founder house / startup ecosystem</p>
+        <p class="theme">The Builders: founders and the startup ecosystem</p>
         <table class="sched">
-          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">Theme</th><th scope="col">Food</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">For</th></tr></thead>
           <tbody>
-          <tr><th scope="row">12:30</th><td class="ev">Arrivals &amp; settle in</td><td data-l="theme">Core housewarming</td><td data-l="food">Lunch</td></tr>
-          <tr class="hr"><th scope="row">13:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">13:30</th><td class="ev">House briefing, then roundtable intros &amp; goal standup (?)</td><td data-l="theme">Core housewarming</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">14:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">14:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">15:00</th><td class="ev">Useless build (pairs make something useless) (?)</td><td data-l="theme">Core housewarming</td><td data-l="food"></td></tr>
-          <tr><th scope="row">15:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">16:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">16:30</th><td class="ev">Cook dinner together</td><td data-l="theme">Core housewarming</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">17:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">17:30</th><td class="ev">Dinner, with failure stories (?) at the table</td><td data-l="theme"></td><td data-l="food">Dinner</td></tr>
-          <tr class="hr"><th scope="row">18:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">18:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">19:00</th><td class="ev">Doors open · Startup ecosystem night</td><td data-l="theme">Startup ecosystem</td><td data-l="food">Snacks &amp; drinks</td></tr>
-          <tr><th scope="row">19:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">20:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">20:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">21:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">21:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">22:00</th><td class="ev">Low-key after-hours</td><td data-l="theme">Startup ecosystem</td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">22:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food">Late-night food</td></tr>
-          <tr class="hr"><th scope="row">23:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">23:30</th><td class="ev">Wind down; guests head home</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">00:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">00:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">01:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">01:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">02:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
+          <tr><th scope="row">10:00 AM</th><td class="ev">Assembly at YG Build Club</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">12:00 PM</th><td class="ev">Departure for Lantern House</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">12:30 PM</th><td class="ev">Resident Arrivals</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">3:00 PM</th><td class="ev">Residents’ Housewarming</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">6:00 PM</th><td class="ev">Residents’ Dinner</td><td data-l="for">Residents</td></tr>
+          <tr class="hr"><th scope="row">7:00 PM</th><td class="ev">Doors open · Startup Ecosystem Evening<span class="note">Resources for founders in Vancouver, with welcoming remarks from Lantern 00, Play By The SandBox, Young Guns Studio and Build Club. Refreshments served.</span></td><td data-l="for">Founders and community builders</td></tr>
+          <tr class="hr"><th scope="row">10:00 PM</th><td class="ev">After-Hours Reception<span class="note">Continued conversation among guests, to 11:30 PM.</span></td><td data-l="for">Founders and community builders</td></tr>
+          <tr class="hr"><th scope="row">11:30 PM</th><td class="ev">Late-Evening Refreshments</td><td data-l="for">Founders and community builders</td></tr>
+          <tr class="hr"><th scope="row">12:30 AM</th><td class="ev">Close of Evening<span class="note">Quiet hours begin at 1:00 AM.</span></td><td data-l="for"></td></tr>
           </tbody>
         </table>
       </div>
@@ -211,49 +191,22 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="bar"><span aria-hidden="true">+-- </span><h2 id="w-sun">Sun 3 Jan</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true">+</span></div>
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
-        <p class="theme">The existing world: institution, corporate, law &amp; finance</p>
+        <p class="theme">The Existing World: institutions, corporations, law and finance</p>
         <table class="sched">
-          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">Theme</th><th scope="col">Food</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">For</th></tr></thead>
           <tbody>
-          <tr class="hr"><th scope="row">07:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">07:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">08:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">08:30</th><td class="ev">Wake-up</td><td data-l="theme">Core residents</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">09:00</th><td class="ev">Breakfast &amp; coffee</td><td data-l="theme">Core residents</td><td data-l="food">Breakfast &amp; coffee</td></tr>
-          <tr><th scope="row">09:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">10:00</th><td class="ev">Core residents: work</td><td data-l="theme">Core residents</td><td data-l="food"></td></tr>
-          <tr><th scope="row">10:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">11:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">11:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">12:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">12:30</th><td class="ev">Lunch</td><td data-l="theme">Core residents</td><td data-l="food">Lunch</td></tr>
-          <tr class="hr"><th scope="row">13:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">13:30</th><td class="ev">Doors open · Law, politics &amp; regulation</td><td data-l="theme">Law &amp; government</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">14:00</th><td class="ev">Reverse pitch (guests present a problem) (?)</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">14:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">15:00</th><td class="ev">Work &amp; chill</td><td data-l="theme">Law &amp; government</td><td data-l="food"></td></tr>
-          <tr><th scope="row">15:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">16:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">16:30</th><td class="ev">The hard thing</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">17:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">17:30</th><td class="ev">Leave for dinner</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">18:00</th><td class="ev">Open-invite dinner out</td><td data-l="theme">Finance &amp; industry</td><td data-l="food">Dinner</td></tr>
-          <tr><th scope="row">18:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">19:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">19:30</th><td class="ev">Head back to the house</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">20:00</th><td class="ev">Doors open · Mixer</td><td data-l="theme">Finance &amp; industry</td><td data-l="food">Snacks &amp; drinks</td></tr>
-          <tr><th scope="row">20:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">21:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">21:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">22:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">22:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">23:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">23:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food">Late-night food</td></tr>
-          <tr class="hr"><th scope="row">00:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">00:30</th><td class="ev">Wind down; guests head home</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">01:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">01:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">02:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
+          <tr><th scope="row">8:30 AM</th><td class="ev">Start of Day</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">9:00 AM</th><td class="ev">Breakfast and Coffee</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">10:00 AM</th><td class="ev">Working Session</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">12:30 PM</th><td class="ev">Lunch</td><td data-l="for">Residents</td></tr>
+          <tr class="hr"><th scope="row">1:00 PM</th><td class="ev">Doors open</td><td data-l="for">General public</td></tr>
+          <tr class="hr"><th scope="row">1:30 PM</th><td class="ev">Law, Politics and Regulation<span class="note">Operating under regulation, and areas of government support.</span></td><td data-l="for">Law and government</td></tr>
+          <tr class="hr"><th scope="row">3:00 PM</th><td class="ev">Open House<span class="note">Guests are invited to connect in the common areas, to 5:00 PM.</span></td><td data-l="for"></td></tr>
+          <tr class="hr"><th scope="row">5:00 PM</th><td class="ev">Founder Discussion: The Hard Thing<span class="note">Founders discuss their current work. This session is not a pitch event.</span></td><td data-l="for"></td></tr>
+          <tr class="hr"><th scope="row">6:00 PM</th><td class="ev">Finance and Industry Dinner<span class="note">Open invitation. Restaurant to be confirmed.</span></td><td data-l="for">Finance and industry</td></tr>
+          <tr class="hr"><th scope="row">7:00 PM</th><td class="ev">Evening Reception<span class="note">Held at the house following dinner. Refreshments from 8:00 PM.</span></td><td data-l="for">Finance and industry</td></tr>
+          <tr class="hr"><th scope="row">11:30 PM</th><td class="ev">Late-Evening Refreshments</td><td data-l="for">Finance and industry</td></tr>
+          <tr class="hr"><th scope="row">12:30 AM</th><td class="ev">Close of Evening<span class="note">Quiet hours begin at 1:00 AM.</span></td><td data-l="for"></td></tr>
           </tbody>
         </table>
       </div>
@@ -267,49 +220,23 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="bar"><span aria-hidden="true">+-- </span><h2 id="w-mon">Mon 4 Jan</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true">+</span></div>
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
-        <p class="theme">The visionaries: art &amp; media</p>
+        <p class="theme">The Visionaries: art and media</p>
         <table class="sched">
-          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">Theme</th><th scope="col">Food</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">For</th></tr></thead>
           <tbody>
-          <tr class="hr"><th scope="row">07:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">07:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">08:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">08:30</th><td class="ev">Wake-up</td><td data-l="theme">Core residents</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">09:00</th><td class="ev">Breakfast &amp; coffee</td><td data-l="theme">Core residents</td><td data-l="food">Breakfast &amp; coffee</td></tr>
-          <tr><th scope="row">09:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">10:00</th><td class="ev">Core residents: work</td><td data-l="theme">Core residents</td><td data-l="food"></td></tr>
-          <tr><th scope="row">10:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">11:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">11:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">12:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">12:30</th><td class="ev">Lunch</td><td data-l="theme">Core residents</td><td data-l="food">Lunch</td></tr>
-          <tr class="hr"><th scope="row">13:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">13:30</th><td class="ev">Doors open · Function-led design</td><td data-l="theme">Design (UI &amp; brand)</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">14:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">14:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">15:00</th><td class="ev">Artist pairing (make one piece together) (?)</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">15:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">16:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">16:30</th><td class="ev">The hard thing</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">17:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">17:30</th><td class="ev">Cook dinner together</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">18:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">18:30</th><td class="ev">Dinner</td><td data-l="theme"></td><td data-l="food">Dinner</td></tr>
-          <tr class="hr"><th scope="row">19:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">19:30</th><td class="ev">Doors open · Art, film &amp; media night, with the pop-up gallery (?)</td><td data-l="theme">Art, film &amp; media</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">20:00</th><td class="ev">Mixer</td><td data-l="theme">Art, film &amp; media</td><td data-l="food">Snacks &amp; drinks</td></tr>
-          <tr><th scope="row">20:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">21:00</th><td class="ev">Art auction</td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">21:30</th><td class="ev">Mixer continues</td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">22:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">22:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">23:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">23:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">00:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food">Late-night food</td></tr>
-          <tr><th scope="row">00:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">01:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">01:30</th><td class="ev">Wind down; guests head home</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">02:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
+          <tr><th scope="row">8:30 AM</th><td class="ev">Start of Day</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">9:00 AM</th><td class="ev">Breakfast and Coffee</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">10:00 AM</th><td class="ev">Working Session</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">12:30 PM</th><td class="ev">Lunch</td><td data-l="for">Residents</td></tr>
+          <tr class="hr"><th scope="row">1:00 PM</th><td class="ev">Doors open</td><td data-l="for">General public</td></tr>
+          <tr class="hr"><th scope="row">1:30 PM</th><td class="ev">Function-Led Design<span class="note">User interface and brand design in a business context.</span></td><td data-l="for">UI and brand designers</td></tr>
+          <tr class="hr"><th scope="row">3:00 PM</th><td class="ev">Networking Session<span class="note">Guests are invited to connect in the common areas, to 5:00 PM.</span></td><td data-l="for">UI and brand designers</td></tr>
+          <tr class="hr"><th scope="row">5:00 PM</th><td class="ev">Founder Discussion: The Hard Thing<span class="note">Founders discuss their current work. This session is not a pitch event.</span></td><td data-l="for"></td></tr>
+          <tr class="hr"><th scope="row">6:00 PM</th><td class="ev">Community Dinner<span class="note">Prepared together at the house.</span></td><td data-l="for"></td></tr>
+          <tr class="hr"><th scope="row">7:00 PM</th><td class="ev">Art, Film and Media Evening<span class="note">An evening dedicated to contemporary art, film and media.</span></td><td data-l="for">Art, film and media</td></tr>
+          <tr class="hr"><th scope="row">8:00 PM</th><td class="ev">Evening Reception<span class="note">Refreshments served.</span></td><td data-l="for">Art, film and media</td></tr>
+          <tr class="hr"><th scope="row">Midnight</th><td class="ev">Late-Evening Refreshments</td><td data-l="for">Art, film and media</td></tr>
+          <tr class="hr"><th scope="row">1:30 AM</th><td class="ev">Close of Evening<span class="note">Quiet hours begin at 2:00 AM.</span></td><td data-l="for"></td></tr>
           </tbody>
         </table>
       </div>
@@ -323,24 +250,15 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
       <div class="bar"><span aria-hidden="true">+-- </span><h2 id="w-tue">Tue 5 Jan</h2><span aria-hidden="true"> </span><span class="rule" aria-hidden="true"></span><span aria-hidden="true">+</span></div>
       <div class="side" aria-hidden="true"></div>
       <div class="pane">
-        <p class="theme">Wrap-up celebration</p>
+        <p class="theme">The Closing: celebration and art auction</p>
         <table class="sched">
-          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">Theme</th><th scope="col">Food</th></tr></thead>
+          <thead><tr><th scope="col">Time</th><th scope="col">House</th><th scope="col">For</th></tr></thead>
           <tbody>
-          <tr class="hr"><th scope="row">07:00</th><td class="ev">Quiet hours</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">07:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">08:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">08:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">09:00</th><td class="ev">Wake-up</td><td data-l="theme"></td><td data-l="food"></td></tr>
-          <tr><th scope="row">09:30</th><td class="ev">Breakfast &amp; coffee</td><td data-l="theme">Wrap-up</td><td data-l="food">Breakfast &amp; coffee</td></tr>
-          <tr class="hr"><th scope="row">10:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">10:30</th><td class="ev">Wrap-up: check in on the Tuesday goals</td><td data-l="theme">Wrap-up</td><td data-l="food"></td></tr>
-          <tr class="hr"><th scope="row">11:00</th><td class="ev">Group photo</td><td data-l="theme">Wrap-up</td><td data-l="food"></td></tr>
-          <tr><th scope="row">11:30</th><td class="ev">Pack down &amp; clean-up</td><td data-l="theme"></td><td data-l="food">Snacks &amp; drinks</td></tr>
-          <tr class="hr"><th scope="row">12:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">12:30</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr class="hr"><th scope="row">13:00</th><td class="ev"><span class="go" role="img" aria-label="still going">│</span></td><td data-l="theme"></td><td data-l="food"><span class="go" role="img" aria-label="still going">│</span></td></tr>
-          <tr><th scope="row">13:30</th><td class="ev">Everyone out</td><td data-l="theme"></td><td data-l="food"></td></tr>
+          <tr><th scope="row">9:00 AM</th><td class="ev">Start of Day</td><td data-l="for">Residents</td></tr>
+          <tr><th scope="row">9:30 AM</th><td class="ev">Breakfast and Coffee</td><td data-l="for">Residents</td></tr>
+          <tr class="hr"><th scope="row">1:00 PM</th><td class="ev">Doors open · Closing Celebration and Art Auction<span class="note">Marking the conclusion of the four-day program.</span></td><td data-l="for">Art buyers and financiers</td></tr>
+          <tr class="hr"><th scope="row">To follow</th><td class="ev">Group Photograph</td><td data-l="for"></td></tr>
+          <tr class="hr"><th scope="row">To conclude</th><td class="ev">Closing Refreshments</td><td data-l="for"></td></tr>
           </tbody>
         </table>
       </div>
@@ -352,7 +270,7 @@ footer p { margin: 0; padding: 2px 8px; background: var(--paper); }
 
 <footer>
   <p><a href="../">← lantern house</a></p>
-  <p>a lantern 00 project. first draft, 30 dec 2026.</p>
+  <p>a lantern 00 project. updated 2 jan 2027.</p>
 </footer>
 
 <!-- The lantern from lantern.ventures, at rest. The script shrinks it and hangs copies of it across the field. -->
